@@ -3,7 +3,8 @@ import { useLocale } from 'next-intl'
 import type { AppLocale } from '@/i18n/routing'
 import { Link } from '@/i18n/navigation'
 import { ArrowRight, Phone, Mail, MapPin } from 'lucide-react'
-import { contact, slogan } from '@/config/site'
+import { slogan } from '@/config/site'
+import { footerDefaults, type FooterField, type FooterSettings } from '@/features/site/defaults'
 import type { Destination } from '@/features/destinations/types'
 import type { Tour } from '@/features/tours/types'
 import {
@@ -19,51 +20,23 @@ import {
 } from '@/components/icons/brand-marks'
 import { NewsletterForm } from '@/features/newsletter/components/newsletter-form'
 
-// Social links, shown as brand marks on white discs.
-const socials: { name: string; href: string; icon: React.ReactNode }[] = [
-  {
-    name: 'Instagram',
-    href: 'https://instagram.com/extraordinaryethiopiatours',
-    icon: <InstagramIcon />,
-  },
-  {
-    name: 'YouTube',
-    href: 'https://www.youtube.com/@extraordinaryethiopiatours',
-    icon: <YouTubeIcon />,
-  },
-  {
-    name: 'Facebook',
-    href: 'https://www.facebook.com/extraordinaryethiopiatours',
-    icon: <FacebookIcon />,
-  },
-  // No profile links yet; the icons stay in the footer regardless.
-  {
-    name: 'TikTok',
-    href: '#',
-    icon: <TikTokIcon />,
-  },
+// Social links, shown as brand marks on white discs. A profile without a link
+// keeps its icon in the footer regardless.
+const socials: { name: string; field: FooterField; icon: React.ReactNode }[] = [
+  { name: 'Instagram', field: 'instagram', icon: <InstagramIcon /> },
+  { name: 'YouTube', field: 'youtube', icon: <YouTubeIcon /> },
+  { name: 'Facebook', field: 'facebook', icon: <FacebookIcon /> },
+  { name: 'TikTok', field: 'tiktok', icon: <TikTokIcon /> },
 ]
 
 // Logo tiles: brand marks are set in type and simple shapes on light cards.
 const logoTile =
   'flex h-[72px] items-center justify-center rounded-md bg-ivory px-3 shadow-[0_10px_24px_-16px_black] transition-transform duration-300 hover:-translate-y-0.5'
 
-const platforms: { name: string; href: string; mark: React.ReactNode }[] = [
-  {
-    name: 'Tripadvisor',
-    href: 'https://www.tripadvisor.com/Attraction_Review-g480193-d19444662-Reviews-Extraordinary_Ethiopia_Tours-Lalibela_Amhara_Region.html',
-    mark: <TripadvisorMark />,
-  },
-  {
-    name: 'SafariBookings',
-    href: 'https://www.safaribookings.com/p6779',
-    mark: <SafariBookingsMark />,
-  },
-  {
-    name: 'GetYourGuide',
-    href: 'https://www.getyourguide.com/lalibela-l1095/from-addis-ababa-lalibela-rock-hewn-churches-2-day-tour-t526089/?preview=PJ2YBHHH18OZW8XWNLZELXSPQJM69I1O',
-    mark: <GetYourGuideMark />,
-  },
+const platforms: { name: string; field: FooterField; mark: React.ReactNode }[] = [
+  { name: 'Tripadvisor', field: 'tripadvisor', mark: <TripadvisorMark /> },
+  { name: 'SafariBookings', field: 'safariBookings', mark: <SafariBookingsMark /> },
+  { name: 'GetYourGuide', field: 'getYourGuide', mark: <GetYourGuideMark /> },
 ]
 
 const payments: { name: string; mark: React.ReactNode }[] = [
@@ -80,11 +53,21 @@ const payments: { name: string; mark: React.ReactNode }[] = [
 export function SiteFooter({
   destinations,
   tours,
+  settings = {},
 }: {
   destinations: Destination[]
   tours: Tour[]
+  /** What the admin changed; every other field keeps its translated default. */
+  settings?: FooterSettings
 }) {
   const copy = useCopy()
+  // Text the admin wrote shows as written in every language; the built-in
+  // text goes through the translations.
+  const text = (field: FooterField) => settings[field] || copy(footerDefaults[field])
+  const hrefFor = (field: FooterField) => settings[field] || footerDefaults[field] || '#'
+  const phone = text('phone')
+  const ukPhone = text('ukPhone')
+  const email = text('email')
 
   const columns = [
     {
@@ -147,9 +130,7 @@ export function SiteFooter({
               </span>
             </Link>
             <p className="mt-6 max-w-sm text-pretty text-[15px] leading-relaxed text-background/65">
-              {copy(
-                'A locally based tour operator in Lalibela, creating private and customized journeys across Ethiopia.',
-              )}
+              {text('about')}
             </p>
             <p className="mt-3 font-serif text-xl italic text-accent">
               {copy(slogan)}
@@ -161,42 +142,42 @@ export function SiteFooter({
                   className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent"
                   strokeWidth={1.6}
                 />
-                <span className="max-w-[30ch]">{copy(contact.address)}</span>
+                <span className="max-w-[30ch]">{text('address')}</span>
               </li>
               <li>
                 <a
-                  href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}
+                  href={`tel:${phone.replace(/[^\d+]/g, '')}`}
                   className="flex items-center gap-3.5 transition-colors hover:text-accent"
                 >
                   <Phone
                     className="h-[18px] w-[18px] shrink-0 text-accent"
                     strokeWidth={1.6}
                   />
-                  {copy(contact.phone)}
+                  {phone}
                 </a>
               </li>
               <li>
                 <a
-                  href={`tel:${contact.ukPhone.replace(/[^\d+]/g, '')}`}
+                  href={`tel:${ukPhone.replace(/[^\d+]/g, '')}`}
                   className="flex items-center gap-3.5 transition-colors hover:text-accent"
                 >
                   <Phone
                     className="h-[18px] w-[18px] shrink-0 text-accent"
                     strokeWidth={1.6}
                   />
-                  {copy(contact.ukPhone)}
+                  {ukPhone}
                 </a>
               </li>
               <li>
                 <a
-                  href={`mailto:${contact.email}`}
+                  href={`mailto:${email}`}
                   className="flex items-center gap-3.5 transition-colors hover:text-accent"
                 >
                   <Mail
                     className="h-[18px] w-[18px] shrink-0 text-accent"
                     strokeWidth={1.6}
                   />
-                  {copy(contact.email)}
+                  {email}
                 </a>
               </li>
             </ul>
@@ -205,7 +186,7 @@ export function SiteFooter({
               {socials.map((s) => (
                 <a
                   key={s.name}
-                  href={s.href}
+                  href={hrefFor(s.field)}
                   aria-label={copy(s.name)}
                   className="flex h-12 w-12 items-center justify-center rounded-full bg-background shadow-[0_8px_20px_-10px_black] transition-transform duration-300 hover:-translate-y-1"
                 >
@@ -249,12 +230,10 @@ export function SiteFooter({
           <div className="flex flex-col gap-6 lg:col-span-3 lg:col-start-2 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-md">
               <p className="font-serif text-[1.9rem] leading-tight text-background">
-                {copy('Continue exploring Ethiopia')}
+                {text('newsletterTitle')}
               </p>
               <p className="mt-2 text-[15px] leading-relaxed text-background/65">
-                {copy(
-                  'Travel stories, festival dates and seasonal inspiration from our team in Lalibela. Just four newsletters a year. No spam, ever.',
-                )}
+                {text('newsletterText')}
               </p>
             </div>
             <NewsletterForm />
@@ -273,13 +252,13 @@ export function SiteFooter({
             <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {platforms.map((p) => (
                 <li key={p.name}>
-                  {p.href === '#' ? (
+                  {hrefFor(p.field) === '#' ? (
                     <span aria-label={copy(p.name)} className={logoTile}>
                       {copy(p.mark)}
                     </span>
                   ) : (
                     <a
-                      href={p.href}
+                      href={hrefFor(p.field)}
                       aria-label={copy(p.name)}
                       className={logoTile}
                     >

@@ -13,6 +13,7 @@ import {
   Users,
   LogOut,
   ChevronRight,
+  Images,
 } from 'lucide-react'
 
 const navItems = [
@@ -21,6 +22,7 @@ const navItems = [
   { href: '/admin/layover-packages', label: 'Layover Packages', icon: Plane },
   { href: '/admin/destinations', label: 'Destinations', icon: MapPin },
   { href: '/admin/blog', label: 'Travel Journey', icon: FileText },
+  { href: '/admin/site', label: 'Site Images & Footer', icon: Images },
   { href: '/admin/contacts', label: 'Contacts', icon: MessageSquare },
   { href: '/admin/subscribers', label: 'Subscribers', icon: Users },
 ]
@@ -54,7 +56,10 @@ export function AdminSidebar() {
 
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
         {navItems.map((item) => {
-          const isActive = pathname === item.href || pathname.startsWith(item.href + '/')
+          // The dashboard is /admin itself; every other page sits under it.
+          const isActive =
+            pathname === item.href ||
+            (item.href !== '/admin' && pathname.startsWith(item.href + '/'))
           return (
             <Link
               key={item.href}

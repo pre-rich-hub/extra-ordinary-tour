@@ -1,8 +1,9 @@
 import { useCopy } from '@/i18n/copy'
 import { HeroActions } from './hero-actions'
 import { HeroVideo } from './hero-video'
+import type { PageImage } from '@/features/site/defaults'
 
-export function Hero() {
+export function Hero({ photo, video }: { photo: PageImage; video: boolean }) {
   const copy = useCopy()
 
   return (
@@ -11,7 +12,7 @@ export function Hero() {
       className="relative isolate flex min-h-[100svh] w-full flex-col justify-end overflow-hidden"
     >
       <div className="absolute inset-0 -z-10">
-        <HeroVideo />
+        <HeroVideo photo={photo.src} customPhoto={photo.custom} video={video} />
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal/55 via-charcoal/25 to-charcoal/85" />
         <div className="absolute inset-0 bg-gradient-to-r from-charcoal/55 via-charcoal/10 to-transparent" />
       </div>

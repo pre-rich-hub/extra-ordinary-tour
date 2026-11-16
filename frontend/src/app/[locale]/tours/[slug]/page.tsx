@@ -15,6 +15,7 @@ import { TourOverview } from '@/features/tours/components/tour-overview'
 import { TourBooking } from '@/features/tours/components/tour-booking'
 import { TourItinerary } from '@/features/tours/components/tour-itinerary'
 import { TourInclusions } from '@/features/tours/components/tour-inclusions'
+import { TourGallery } from '@/features/tours/components/tour-gallery'
 import { TourEnquiry } from '@/features/tours/components/tour-enquiry'
 import { TourFaq } from '@/features/tours/components/tour-faq'
 import { ReviewHighlights } from '@/features/reviews/components/review-highlights'
@@ -114,6 +115,11 @@ export default async function TourPage({
         {/* Itinerary */}
         {t.itinerary.length > 0 && <TourItinerary tour={t} />}
       </section>
+
+      {/* Every photo the admin uploaded; one photo is already the header */}
+      {t.gallery && t.gallery.length > 1 && (
+        <TourGallery images={t.gallery} title={copy(t.title)} />
+      )}
 
       {/* Includes / excludes */}
       <TourInclusions tour={t} />

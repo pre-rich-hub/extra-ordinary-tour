@@ -11,6 +11,7 @@ import { getDestinationsData } from '@/features/destinations/server/catalog'
 import { getTestimonialsData } from '@/features/reviews/server/catalog'
 import { slogan } from '@/config/site'
 import { CtaBand } from '@/components/layout/cta-band'
+import { getSiteSettings, pageImage } from '@/features/site/server/settings'
 import { AboutHero } from '@/features/about/components/about-hero'
 import { AboutIntroduction } from '@/features/about/components/about-introduction'
 import { FounderStory } from '@/features/about/components/founder-story'
@@ -55,6 +56,10 @@ export default async function AboutPage({
     getTestimonialsData(locale),
   ])
 
+  const site = await getSiteSettings()
+  const hero = pageImage(site, 'about.hero')
+  const cta = pageImage(site, 'about.cta')
+
   return (
     <>
       <JsonLd
@@ -69,6 +74,7 @@ export default async function AboutPage({
       <AboutHero
         tourCount={tours.length}
         destinationCount={destinations.length}
+        image={hero}
       />
       <AboutIntroduction />
       <FounderStory />
@@ -84,7 +90,7 @@ export default async function AboutPage({
         )}
         primary={{ label: copy('Plan your journey'), href: '/contact' }}
         secondary={{ label: copy('Browse tours'), href: '/tours' }}
-        image="https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/lalibela-landscape.jpg"
+        image={cta.src}
       />
     </>
   )

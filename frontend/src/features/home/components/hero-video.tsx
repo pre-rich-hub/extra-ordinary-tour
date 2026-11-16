@@ -11,8 +11,8 @@ import { cn } from '@/lib/utils'
 // than MP4 where supported. Phones get the 960 px cut.
 const VIDEO =
   'https://res.cloudinary.com/oyw9kdvp/video/upload/ac_none,q_auto,w_{w}/v1792932263/homev'
-const FALLBACK = {
-  src: 'https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/blue-nile-falls.jpg',
+// Caption for the built-in photo. A photo the admin uploaded has no caption.
+const DEFAULT_PHOTO = {
   alt: 'The Blue Nile Falls pouring into a rocky gorge',
   place: 'Blue Nile Falls',
 }
@@ -21,8 +21,18 @@ const START_TIMEOUT_MS = 10000
 
 type Connection = { saveData?: boolean; effectiveType?: string }
 
-export function HeroVideo() {
+export function HeroVideo({
+  photo,
+  customPhoto,
+  video = true,
+}: {
+  photo: string
+  customPhoto: boolean
+  /** The admin can switch the video off so their photo shows on its own. */
+  video?: boolean
+}) {
   const copy = useCopy()
+  const caption = customPhoto ? null : DEFAULT_PHOTO
 
   // The photo is server-rendered and is what the page paints first; the video
   // is added after hydration and fades in over it only once it plays.
@@ -30,6 +40,7 @@ export function HeroVideo() {
   const [playing, setPlaying] = useState(false)
 
   useEffect(() => {
+    if (!video) return
     const connection = (navigator as Navigator & { connection?: Connection })
       .connection
     if (
@@ -39,7 +50,7 @@ export function HeroVideo() {
     )
       return
     setWidth(window.matchMedia('(min-width: 768px)').matches ? 1920 : 960)
-  }, [])
+  }, [video])
 
   useEffect(() => {
     if (!width || playing) return
@@ -53,8 +64,8 @@ export function HeroVideo() {
     <>
       <div className="absolute inset-0 isolate">
         <Image
-          src={FALLBACK.src}
-          alt={playing ? '' : copy(FALLBACK.alt)}
+          src={photo}
+          alt={playing || !caption ? '' : copy(caption.alt)}
           fill
           priority
           sizes="100vw"
@@ -89,10 +100,10 @@ export function HeroVideo() {
       </div>
 
       {/* Where the photo was taken; the video spans several places */}
-      {!playing && (
+      {!playing && caption && (
         <p className="absolute bottom-6 left-6 z-[3] hidden items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-background/80 [animation:fade-up_1s_ease_both] md:flex lg:bottom-8 lg:left-10">
           <MapPin className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
-          {copy(FALLBACK.place)}
+          {copy(caption.place)}
         </p>
       )}
     </>

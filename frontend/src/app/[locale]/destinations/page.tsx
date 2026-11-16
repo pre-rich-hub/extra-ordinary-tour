@@ -7,6 +7,7 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { pageGraph } from '@/lib/seo/schema'
 import type { Metadata } from 'next'
 import { PageHero } from '@/components/layout/page-hero'
+import { getSiteSettings, pageImage } from '@/features/site/server/settings'
 import { CtaBand } from '@/components/layout/cta-band'
 import { getDestinationsData } from '@/features/destinations/server/catalog'
 import { DestinationCollection } from '@/features/destinations/components/destination-collection'
@@ -50,6 +51,10 @@ export default async function DestinationsPage({
     { label: copy('Destinations') },
   ]
 
+  const site = await getSiteSettings()
+  const hero = pageImage(site, 'destinations.hero')
+  const cta = pageImage(site, 'destinations.cta')
+
   return (
     <>
       <JsonLd
@@ -67,8 +72,8 @@ export default async function DestinationsPage({
         lede={copy(
           'From ancient rock-hewn churches and royal castles to Afro-alpine plateaus, volcanic landscapes, the rich cultural traditions of the Omo Valley and festivals rooted in centuries of history, Ethiopia offers extraordinary discoveries at every turn.',
         )}
-        image="https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/gondar-fasil.jpg"
-        imageAlt={copy(
+        image={hero.src}
+        imageAlt={hero.custom ? '' : copy(
           'The castle of Fasilides in the royal enclosure of Gondar',
         )}
         crumbs={crumbs}
@@ -88,7 +93,7 @@ export default async function DestinationsPage({
           'Send us a sentence about the trip you have in mind (the season, the pace, what draws you to Ethiopia) and our team will come back with two or three routes worth considering.',
         )}
         secondary={{ label: copy('Browse Tours'), href: '/tours' }}
-        image="https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/simien-gelada.jpg"
+        image={cta.src}
       />
     </>
   )

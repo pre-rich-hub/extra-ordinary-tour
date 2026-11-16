@@ -252,6 +252,22 @@ model LayoverPackage {
 }
 
 // ---------------------------------------------------------------------------
+// SITE SETTINGS — admin-editable page images and footer content
+//
+// One row per setting: "image:<slot>" holds a page image URL, "footer" holds
+// the footer text overrides, "options" holds small switches. Rows are absent
+// until the admin changes something; the frontend falls back to its defaults.
+// ---------------------------------------------------------------------------
+
+model SiteSetting {
+  key       String   @id @db.VarChar(100)
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("site_settings")
+}
+
+// ---------------------------------------------------------------------------
 // STORAGE
 // ---------------------------------------------------------------------------
 

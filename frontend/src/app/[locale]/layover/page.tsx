@@ -8,6 +8,7 @@ import { pageGraph } from '@/lib/seo/schema'
 import type { Metadata } from 'next'
 import { getLayoverPackagesData } from '@/features/layover/server/catalog'
 import { PageHero } from '@/components/layout/page-hero'
+import { getSiteSettings, pageImage } from '@/features/site/server/settings'
 import { CtaBand } from '@/components/layout/cta-band'
 import { hasPrice, priceShort } from '@/features/tours/lib/format'
 import { LayoverPackages } from '@/features/layover/components/layover-packages'
@@ -58,6 +59,10 @@ export default async function LayoverPage({
     { label: copy('Layover Tours') },
   ]
 
+  const site = await getSiteSettings()
+  const hero = pageImage(site, 'layover.hero')
+  const cta = pageImage(site, 'layover.cta')
+
   return (
     <>
       <JsonLd
@@ -74,8 +79,8 @@ export default async function LayoverPage({
         lede={copy(
           "With Ethiopian Airlines connecting travellers across Africa and beyond, a long layover in Addis Ababa can become an opportunity to discover Ethiopia's capital. Enjoy a private city tour with airport pickup and drop-off, explore local landmarks, experience Ethiopian coffee culture and return to the airport with sufficient time for your onward flight.",
         )}
-        image="https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/v1792854897/layove.jpg"
-        imageAlt={copy(
+        image={hero.src}
+        imageAlt={hero.custom ? '' : copy(
           'An Ethiopian Airlines plane over the runway, with the airport terminal behind',
         )}
         crumbs={crumbs}
@@ -107,7 +112,7 @@ export default async function LayoverPage({
         )}
         primary={{ label: copy('Plan a Stopover'), href: '/contact' }}
         secondary={{ label: copy('See Tours'), href: '/tours' }}
-        image="https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/lalibela-medhane-alem.jpg"
+        image={cta.src}
       />
     </>
   )

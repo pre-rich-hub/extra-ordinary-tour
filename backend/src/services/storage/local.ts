@@ -10,6 +10,7 @@ const uploadConfig: Record<UploadKind, { dir: string; prefix: string }> = {
   gallery:     { dir: "assets/images/gallery",        prefix: "IMG-" },
   admin:       { dir: "assets/images/admin",          prefix: "IMG-" },
   layover:     { dir: "assets/images/layover",        prefix: "LAYOVER-" },
+  site:        { dir: "assets/images/site",           prefix: "SITE-" },
 };
 
 export class LocalStorageProvider implements StorageProvider {

@@ -18,6 +18,7 @@ import { TouchActive } from '@/components/layout/touch-active'
 import { getDestinationsData } from '@/features/destinations/server/catalog'
 import { destinationRegions } from '@/features/destinations/data/regions'
 import { getToursData } from '@/features/tours/server/catalog'
+import { getSiteSettings } from '@/features/site/server/settings'
 import '../globals.css'
 export { viewport }
 export function generateStaticParams() {
@@ -57,9 +58,10 @@ export default async function LocaleLayout({
   const messages = await getMessages()
   const t = await getTranslations('Common')
   // The menu previews four destinations and three tours; send only those.
-  const [allDestinations, allTours] = await Promise.all([
+  const [allDestinations, allTours, site] = await Promise.all([
     getDestinationsData(locale),
     getToursData(locale),
+    getSiteSettings(),
   ])
   const regions = destinationRegions.map(({ id, label }) => ({
     id,
@@ -104,7 +106,11 @@ export default async function LocaleLayout({
             tours={tours}
           />
           <main id="main">{children}</main>
-          <SiteFooter destinations={allDestinations} tours={allTours} />
+          <SiteFooter
+            destinations={allDestinations}
+            tours={allTours}
+            settings={site.footer}
+          />
           <FloatingSupport />
           <TouchActive />
         </NextIntlClientProvider>

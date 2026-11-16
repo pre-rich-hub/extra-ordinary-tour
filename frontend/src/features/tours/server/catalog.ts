@@ -10,6 +10,14 @@ import { formatPrice } from '../lib/format'
 import { usableImage } from '@/lib/media/usable-image'
 import { firstSentence } from '@/lib/utils'
 
+// The admin's photos in their chosen order, skipping any the site cannot show.
+function galleryOf(live: ApiTour): string[] {
+  return (live.gallery ?? []).flatMap((image) => {
+    const src = usableImage(image.imageUrl, '')
+    return src ? [src] : []
+  })
+}
+
 // Live price, featured flag and image overlay static display content by slug.
 function overlayLive(staticTour: Tour, live: ApiTour, locale: AppLocale): Tour {
   const price =
@@ -21,6 +29,7 @@ function overlayLive(staticTour: Tour, live: ApiTour, locale: AppLocale): Tour {
     // Operational values remain independent of translated narrative copy.
     image: usableImage(live.mainImage, staticTour.image),
     ctaBandImageUrl: live.ctaBandImageUrl ?? null,
+    gallery: galleryOf(live),
     ...(price && live.adultPrice ? { from: price, priceAmount: live.adultPrice } : {}),
     ...(typeof live.isFeatured === 'boolean'
       ? { featured: live.isFeatured }
@@ -82,6 +91,7 @@ function fromDatabase(
     canonicalPlaces: places,
     featured: live.isFeatured,
     ctaBandImageUrl: live.ctaBandImageUrl ?? null,
+    gallery: galleryOf(live),
   }
 }
 

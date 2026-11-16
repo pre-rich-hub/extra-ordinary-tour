@@ -2,14 +2,17 @@ import { useCopy } from '@/i18n/copy'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import { ChevronRight } from 'lucide-react'
+import type { PageImage } from '@/features/site/defaults'
 
 
 export function AboutHero({
   tourCount,
   destinationCount,
+  image,
 }: {
   tourCount: number
   destinationCount: number
+  image: PageImage
 }) {
   const copy = useCopy()
   const stats = [
@@ -22,10 +25,14 @@ export function AboutHero({
   return (
     <section className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-charcoal">
       <Image
-        src="https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/v1792850077/erta-ale.png"
-        alt={copy(
-          'Steam rising from the summit crater of Erta Ale, the active shield volcano of the Danakil.',
-        )}
+        src={image.src}
+        alt={
+          image.custom
+            ? ''
+            : copy(
+                'Steam rising from the summit crater of Erta Ale, the active shield volcano of the Danakil.',
+              )
+        }
         fill
         priority
         sizes="100vw"

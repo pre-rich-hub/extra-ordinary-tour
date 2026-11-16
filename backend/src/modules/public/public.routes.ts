@@ -23,6 +23,7 @@ import {
   toursQuerySchema,
 } from "./public.validation.js";
 import { findTourBySlug, listTours } from "./public.service.js";
+import { getSiteSettings } from "../site-settings/site-settings.service.js";
 
 export const publicRouter: RouterType = Router();
 
@@ -92,13 +93,22 @@ publicRouter.get(
   asyncHandler(async (_req, res) => {
     const images = await prisma.gallery.findMany({
       where: { tourId: null },
-      orderBy: { id: "desc" },
+      orderBy: [{ sortOrder: "asc" }, { id: "desc" }],
     });
     return ok(
       res,
       "Gallery images fetched successfully",
       images.map(mapGalleryImage),
     );
+  }),
+);
+
+// Page images and footer content the admin has changed. Anything missing
+// means the website keeps its built-in default.
+publicRouter.get(
+  "/site-settings",
+  asyncHandler(async (_req, res) => {
+    return ok(res, "Site settings fetched successfully", await getSiteSettings());
   }),
 );
 

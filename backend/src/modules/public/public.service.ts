@@ -9,9 +9,10 @@ import type { ToursQuery } from "./public.validation.js";
 export const tourIncludes = {
   destination: true,
   destinations: { include: { destination: true } },
-  gallery: { orderBy: { id: "asc" } },
+  // sortOrder is the admin's arrangement; the first image is the cover.
+  gallery: { orderBy: [{ sortOrder: Prisma.SortOrder.asc }, { id: Prisma.SortOrder.asc }] },
   categories: { include: { category: true } },
-} as const;
+} satisfies Prisma.TourInclude;
 
 /**
  * Build the Prisma filter from the public query string.

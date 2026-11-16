@@ -7,6 +7,7 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { pageGraph } from '@/lib/seo/schema'
 import type { Metadata } from 'next'
 import { PageHero } from '@/components/layout/page-hero'
+import { getSiteSettings, pageImage } from '@/features/site/server/settings'
 import { CtaBand } from '@/components/layout/cta-band'
 import { GuideSections } from '@/components/layout/guide-sections'
 import { SectionNav } from '@/components/ui/section-nav'
@@ -49,6 +50,10 @@ export default async function TravelGuidePage({
     { label: copy('Travel Guide') },
   ]
 
+  const site = await getSiteSettings()
+  const hero = pageImage(site, 'travelGuide.hero')
+  const cta = pageImage(site, 'travelGuide.cta')
+
   return (
     <>
       <JsonLd
@@ -65,8 +70,8 @@ export default async function TravelGuidePage({
         lede={copy(
           'Whether you are planning the historic north, the Danakil Depression or a festival journey, this guide covers the essentials: seasons, visas, money, health, local customs and public holidays.',
         )}
-        image="https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/addis-skyline.jpg"
-        imageAlt={copy(
+        image={hero.src}
+        imageAlt={hero.custom ? '' : copy(
           'The Addis Ababa skyline seen from the green hills of the city',
         )}
         crumbs={crumbs}
@@ -83,7 +88,7 @@ export default async function TravelGuidePage({
           label: copy('Pre-departure information'),
           href: '/blog/essential-travel-information',
         }}
-        image="https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/lalibela-landscape.jpg"
+        image={cta.src}
       />
     </>
   )

@@ -7,6 +7,7 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { pageGraph } from '@/lib/seo/schema'
 import type { Metadata } from 'next'
 import { PageHero } from '@/components/layout/page-hero'
+import { getSiteSettings, pageImage } from '@/features/site/server/settings'
 import { CtaBand } from '@/components/layout/cta-band'
 import { GuideSections } from '@/components/layout/guide-sections'
 import { SectionNav } from '@/components/ui/section-nav'
@@ -58,6 +59,10 @@ export default async function AboutEthiopiaPage({
     { label: copy('About Ethiopia') },
   ]
 
+  const site = await getSiteSettings()
+  const hero = pageImage(site, 'aboutEthiopia.hero')
+  const cta = pageImage(site, 'aboutEthiopia.cta')
+
   return (
     <>
       <JsonLd
@@ -74,8 +79,8 @@ export default async function AboutEthiopiaPage({
         lede={copy(
           'Discover ancient kingdoms and remarkable rock-hewn churches, mountain peaks rising above the clouds and volcanic deserts below sea level. Explore the traditions of Ethiopia’s many cultural communities and the birthplace of coffee. This is your introduction to the country, its people and the experiences that await you.',
         )}
-        image="https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/lalibela-giyorgis.jpg"
-        imageAlt={copy(
+        image={hero.src}
+        imageAlt={hero.custom ? '' : copy(
           'The cross-shaped Church of St George carved into the rock at Lalibela',
         )}
         crumbs={crumbs}
@@ -98,7 +103,7 @@ export default async function AboutEthiopiaPage({
           label: copy('Read the travel guide'),
           href: '/travel-guide',
         }}
-        image="https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/simien-landscape.jpg"
+        image={cta.src}
       />
     </>
   )

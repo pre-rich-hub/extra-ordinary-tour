@@ -25,7 +25,7 @@ galleryRouter.get(
   asyncHandler(async (_req, res) => {
     const images = await prisma.gallery.findMany({
       include: { tour: { select: { id: true, tourName: true } } },
-      orderBy: { id: "desc" },
+      orderBy: [{ sortOrder: "asc" }, { id: "desc" }],
     });
     return ok(
       res,
@@ -45,9 +45,27 @@ galleryRouter.post(
     const imageUrl = req.file ? urlForFile(req.file) : undefined;
     if (!imageUrl) throw new HttpError(422, "Gallery image is required");
     const tourId = req.body.tourId ? Number(req.body.tourId) : null;
-    const image = await prisma.gallery.create({
-      data: { imageUrl, tourId, ...captionSchema.parse(req.body) },
-    });
+    if (tourId !== null && (!Number.isInteger(tourId) || tourId <= 0)) {
+      await removeStoredFile(imageUrl).catch(() => undefined);
+      throw new HttpError(422, "Invalid tour");
+    }
+    // Added photos go to the end, so a new upload never replaces the cover.
+    const last = await prisma.gallery.aggregate({ where: { tourId }, _max: { sortOrder: true } });
+    let image;
+    try {
+      image = await prisma.gallery.create({
+        data: {
+          imageUrl,
+          tourId,
+          sortOrder: (last._max.sortOrder ?? -1) + 1,
+          ...captionSchema.parse(req.body),
+        },
+      });
+    } catch (error) {
+      // Unknown tour or bad caption: do not leave the stored file behind.
+      await removeStoredFile(imageUrl).catch(() => undefined);
+      throw error;
+    }
     return ok(
       res,
       "Gallery image created successfully",
@@ -60,11 +78,14 @@ galleryRouter.post(
 galleryRouter.put(
   "/gallery/reorder",
   asyncHandler(async (req, res) => {
+    // No tourId means the homepage gallery (images not tied to a tour).
     const schema = z.object({
-      tourId: z.coerce.number().int().positive(),
+      tourId: z.coerce.number().int().positive().nullable().optional(),
       imageIds: z.array(z.coerce.number().int().positive()).min(1),
     });
-    const { tourId, imageIds } = schema.parse(req.body);
+    const parsed = schema.parse(req.body);
+    const tourId = parsed.tourId ?? null;
+    const { imageIds } = parsed;
 
     await prisma.$transaction(
       imageIds.map((imageId, index) =>

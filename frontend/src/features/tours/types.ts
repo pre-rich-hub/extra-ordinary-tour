@@ -6,6 +6,8 @@ export type Tour = {
   styleKeys?: string[]
   priceAmount?: number | null
   ctaBandImageUrl?: string | null
+  /** Every admin photo in the admin's order; the first is the header. */
+  gallery?: string[]
   slug: string
   title: string
   image: string

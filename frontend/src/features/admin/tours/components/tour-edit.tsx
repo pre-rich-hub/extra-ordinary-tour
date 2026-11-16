@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import { Loader2, Plus, X, ArrowUp, ArrowDown, Trash2, CalendarOff, Star, Image as ImageIcon } from 'lucide-react'
 import { adminRequest, reorderGallery } from '../../lib/api'
+import { imageAccept, prepareImage, uploadGalleryImages } from '../../lib/images'
 import { TourDetailsFields, type TourDetails } from './tour-details-fields'
 import { adminPanelClass, adminInputClass, adminLabelClass } from '../../components/admin-primitives'
 
@@ -50,6 +51,9 @@ export function AdminTourEdit() {
   const invalidTourId = !Number.isInteger(tourId) || tourId <= 0
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
+  const [uploadStatus, setUploadStatus] = useState('')
+  // Bumped to reload the tour after a save that only partly succeeded.
+  const [reloadKey, setReloadKey] = useState(0)
   const [error, setError] = useState('')
   const [tour, setTour] = useState<TourData | null>(null)
   const [destinations, setDestinations] = useState<Destination[]>([])
@@ -117,7 +121,8 @@ export function AdminTourEdit() {
         setGalleryOrder(tourData.gallery ?? [])
         setCtaBandImageUrl(tourData.ctaBandImageUrl ?? '')
         setBlockedDates(blockedItems)
-        setError('')
+        setDeleteImageIds([])
+        setCtaBandImageFile(null)
       })
       .catch((loadError: unknown) => {
         if (!active) return
@@ -132,7 +137,7 @@ export function AdminTourEdit() {
       })
 
     return () => { active = false }
-  }, [invalidTourId, tourId])
+  }, [invalidTourId, tourId, reloadKey])
 
   function toggleCategory(id: number) {
     setSelectedCategories((prev) =>
@@ -226,9 +231,10 @@ export function AdminTourEdit() {
     }
   }
 
-  async function handleBlockedDateSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    if (!newBlockedDate) return
+  // Not a <form>: it sits inside the tour form, and a nested form never
+  // submits. The button and the Enter key call this directly instead.
+  async function handleBlockedDateSubmit() {
+    if (!newBlockedDate || blockedSaving) return
     setBlockedSaving(true)
     setBlockedError('')
     try {
@@ -290,23 +296,48 @@ export function AdminTourEdit() {
     formData.set('tourItinerary', JSON.stringify(itinerary))
     formData.set('tourReviews', String(tour?.noOfRates ?? 0))
     formData.set('deleteImages', JSON.stringify(deleteImageIds))
+    // New photos are uploaded one at a time after the save, so a batch of
+    // large photos cannot exceed the request size limit.
+    formData.delete('tourImages')
+    formData.delete('ctaBandImage')
     if (ctaBandImageUrl.trim()) formData.set('ctaBandImageUrl', ctaBandImageUrl.trim())
-    if (ctaBandImageFile) formData.set('ctaBandImage', ctaBandImageFile)
 
     try {
+      if (ctaBandImageFile) {
+        formData.set('ctaBandImage', await prepareImage(ctaBandImageFile))
+      }
       await adminRequest(`/api/v1/admin/tours/${tourId}`, {
         method: 'PUT',
         body: formData,
       })
-      router.replace('/admin/tours')
-      router.refresh()
     } catch (submitError) {
       setError(
         submitError instanceof Error
           ? submitError.message
           : 'Failed to update tour. Please try again.',
       )
+      setSubmitting(false)
+      return
+    }
+
+    try {
+      if (newImages.length > 0) {
+        await uploadGalleryImages(newImages, { tourId }, (done, total) =>
+          setUploadStatus(done < total ? `Uploading photo ${done + 1} of ${total}…` : ''),
+        )
+      }
+      router.replace('/admin/tours')
+      router.refresh()
+    } catch (uploadError) {
+      // The tour itself was saved; reload so the list shows what was added.
+      setError(
+        `${uploadError instanceof Error ? uploadError.message : 'A photo could not be uploaded.'} Your other changes were saved.`,
+      )
+      setNewImages([])
+      setLoading(true)
+      setReloadKey((key) => key + 1)
     } finally {
+      setUploadStatus('')
       setSubmitting(false)
     }
   }
@@ -763,7 +794,7 @@ export function AdminTourEdit() {
             className="block w-full cursor-pointer text-sm text-muted-foreground file:mr-3 file:rounded-lg file:border-0 file:bg-primary/10 file:px-4 file:py-2 file:text-sm file:font-medium file:text-primary hover:file:bg-primary/20"
           />
           <p className="mt-2 text-xs text-muted-foreground">
-            JPG, PNG, WebP, or AVIF. Each image must be 4 MB or smaller.
+            JPG, PNG, WebP, or AVIF. Large phone photos are resized automatically before upload. New photos are added after the existing ones.
           </p>
           {newImages.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-2">
@@ -789,12 +820,12 @@ export function AdminTourEdit() {
             The image shown in the full-width call-to-action band at the bottom of the tour page. Leave empty to use the same image as the tour header.
           </p>
           {/* Preview current CTA image */}
-          {(ctaBandImageUrl || tour.ctaBandImageUrl) && !ctaBandImageFile && (
+          {ctaBandImageUrl && !ctaBandImageFile && (
             <div className="mb-4 flex items-start gap-3">
               <div className="h-20 w-32 shrink-0 overflow-hidden rounded-lg border border-border">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={ctaBandImageUrl || tour.ctaBandImageUrl || ''}
+                  src={ctaBandImageUrl}
                   alt="Current footer image"
                   className="h-full w-full object-cover"
                 />
@@ -855,10 +886,20 @@ export function AdminTourEdit() {
             </div>
           )}
 
-          <form onSubmit={handleBlockedDateSubmit} className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-[auto_1fr_auto]">
+          <div
+            role="group"
+            aria-label="Add a blocked date"
+            className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-[auto_1fr_auto]"
+            onKeyDown={(e) => {
+              // Enter here adds the date instead of saving the whole tour.
+              if (e.key === 'Enter') {
+                e.preventDefault()
+                handleBlockedDateSubmit()
+              }
+            }}
+          >
             <input
               type="date"
-              required
               value={newBlockedDate}
               onChange={(e) => setNewBlockedDate(e.target.value)}
               className={`${fieldClass} sm:w-44`}
@@ -873,7 +914,8 @@ export function AdminTourEdit() {
               aria-label="Reason"
             />
             <button
-              type="submit"
+              type="button"
+              onClick={handleBlockedDateSubmit}
               disabled={blockedSaving || !newBlockedDate}
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
             >
@@ -881,7 +923,7 @@ export function AdminTourEdit() {
               <Plus size={16} />
               Add
             </button>
-          </form>
+          </div>
 
           {blockedDates.length === 0 ? (
             <p className="text-sm text-muted-foreground">No blocked dates. The tour is bookable on any date.</p>
@@ -955,7 +997,7 @@ export function AdminTourEdit() {
             className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {submitting && <Loader2 size={16} className="animate-spin" />}
-            {submitting ? 'Saving...' : 'Save Changes'}
+            {submitting ? uploadStatus || 'Saving...' : 'Save Changes'}
           </button>
           <button
             type="button"

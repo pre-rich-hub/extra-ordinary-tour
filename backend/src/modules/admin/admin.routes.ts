@@ -12,6 +12,7 @@ import { bookingsRouter } from "./bookings.routes.js";
 import { contactsRouter } from "./contacts.routes.js";
 import { subscribersRouter } from "./subscribers.routes.js";
 import { layoverPackagesRouter } from "./layover-packages.routes.js";
+import { siteSettingsRouter } from "./site-settings.routes.js";
 
 export const adminRouter: RouterType = Router();
 
@@ -28,3 +29,4 @@ adminRouter.use(bookingsRouter);
 adminRouter.use(contactsRouter);
 adminRouter.use(subscribersRouter);
 adminRouter.use(layoverPackagesRouter);
+adminRouter.use(siteSettingsRouter);

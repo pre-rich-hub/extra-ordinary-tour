@@ -10,7 +10,7 @@ export type AdminApiEnvelope<T> = {
 }
 
 const publicContent =
-  /^\/api\/v1\/admin\/(tours|destinations|gallery|blog|categories|testimonials)(\/|$)/
+  /^\/api\/v1\/admin\/(tours|destinations|gallery|blog|categories|testimonials|site-settings)(\/|$)/
 
 const cacheTagFor: Record<string, string> = {
   tours: 'tours',
@@ -19,6 +19,7 @@ const cacheTagFor: Record<string, string> = {
   blog: 'blog',
   categories: 'tours',
   testimonials: 'testimonials',
+  'site-settings': 'site',
 }
 
 /** Purge the cached public pages for a tag. The write already succeeded, so never fail. */
@@ -63,12 +64,15 @@ export async function adminRequest<T>(
   return payload.data
 }
 
-export async function reorderGallery(tourId: number, imageIds: number[]): Promise<void> {
+/** Save a gallery's order. A null tourId is the homepage gallery. */
+export async function reorderGallery(tourId: number | null, imageIds: number[]): Promise<void> {
   await adminRequest('/api/v1/admin/gallery/reorder', {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ tourId, imageIds }),
   })
+  // A tour's photos (and so its cover) are cached with the tour pages.
+  if (tourId) await refreshPublicSite('tours')
 }
 
 export function formatAdminDate(value: string | null | undefined): string {

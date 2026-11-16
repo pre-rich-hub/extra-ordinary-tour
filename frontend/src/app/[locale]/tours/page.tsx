@@ -8,6 +8,7 @@ import { pageGraph } from '@/lib/seo/schema'
 import type { Metadata } from 'next'
 import { getToursData } from '@/features/tours/server/catalog'
 import { PageHero } from '@/components/layout/page-hero'
+import { getSiteSettings, pageImage } from '@/features/site/server/settings'
 import { SectionHeading } from '@/components/ui/section-heading'
 import { ToursGrid } from '@/features/tours/components/tours-grid'
 import { toCardData } from '@/features/tours/types'
@@ -49,6 +50,10 @@ export default async function ToursPage({
 
   const crumbs = [{ label: copy('Home'), href: '/' }, { label: copy('Tours') }]
 
+  const site = await getSiteSettings()
+  const hero = pageImage(site, 'tours.hero')
+  const cta = pageImage(site, 'tours.cta')
+
   return (
     <>
       <JsonLd
@@ -66,8 +71,8 @@ export default async function ToursPage({
         lede={copy(
           'From day trips out of Addis Ababa to three-week expeditions, choose a package as it stands or let us adapt it to your dates, interests and budget.',
         )}
-        image="https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/v1793006889/lalibela-bete-giyorgis-trench.jpg"
-        imageAlt={copy(
+        image={hero.src}
+        imageAlt={hero.custom ? '' : copy(
           'Bete Giyorgis, the rock-hewn Church of St George in Lalibela, standing in the trench carved around it',
         )}
         crumbs={crumbs}
@@ -98,6 +103,7 @@ export default async function ToursPage({
           'Many of our guests combine several tours to experience more of Ethiopia in one trip. Tell us what interests you and our team will design a personalized itinerary around your travel dates, pace and preferences.',
         )}
         secondary={{ label: copy('See Destinations'), href: '/destinations' }}
+        image={cta.src}
       />
 
       {/* Promises */}

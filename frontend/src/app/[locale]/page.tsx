@@ -10,6 +10,7 @@ import { storySlugs } from '@/features/home/data/signature-journeys'
 import { getToursData } from '@/features/tours/server/catalog'
 import { getDestinationsData } from '@/features/destinations/server/catalog'
 import { getGalleryData } from '@/features/home/server/gallery'
+import { getSiteSettings, pageImage } from '@/features/site/server/settings'
 import { Hero } from '@/features/home/components/hero'
 import { WhyTravel } from '@/features/home/components/why-travel'
 import { SignatureDestinations } from '@/features/home/components/signature-destinations'
@@ -31,10 +32,11 @@ export default async function Page({
   setRequestLocale(locale)
   const copy = await getCopy()
 
-  const [tours, destinations, gallerySlides] = await Promise.all([
+  const [tours, destinations, gallerySlides, siteSettings] = await Promise.all([
     getToursData(locale),
     getDestinationsData(locale),
     getGalleryData(),
+    getSiteSettings(),
   ])
   const stories = storySlugs
     .map((slug) => tours.find((t) => t.slug === slug))
@@ -43,7 +45,10 @@ export default async function Page({
   return (
     <>
       <JsonLd data={pageGraph({ path: '/', locale, name: site.name })} />
-      <Hero />
+      <Hero
+        photo={pageImage(siteSettings, 'home.hero')}
+        video={siteSettings.options.homeHeroVideo !== false}
+      />
       <WhyTravel />
       <SignatureDestinations destinations={destinations} />
       <StoryCarousel tours={stories} />
@@ -51,7 +56,7 @@ export default async function Page({
       <Experiences />
       <Reviews />
       <Gallery slides={gallerySlides} />
-      <PlanJourney />
+      <PlanJourney image={pageImage(siteSettings, 'home.planJourney').src} />
     </>
   )
 }

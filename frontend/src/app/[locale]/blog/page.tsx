@@ -7,6 +7,7 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { pageGraph } from '@/lib/seo/schema'
 import type { Metadata } from 'next'
 import { PageHero } from '@/components/layout/page-hero'
+import { getSiteSettings, pageImage } from '@/features/site/server/settings'
 import { Reveal } from '@/components/ui/reveal'
 import { PostCard } from '@/features/blog/components/post-card'
 import { PostsGrid } from '@/features/blog/components/posts-grid'
@@ -55,6 +56,10 @@ export default async function BlogPage({
     { label: copy('Travel Journal') },
   ]
 
+  const site = await getSiteSettings()
+  const hero = pageImage(site, 'blog.hero')
+  const cta = pageImage(site, 'blog.cta')
+
   return (
     <>
       <JsonLd
@@ -72,8 +77,8 @@ export default async function BlogPage({
         lede={copy(
           'Written by the people who run these journeys: when to come, what to pack, where to go and the festivals worth planning around.',
         )}
-        image="https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/coffee-ceremony.jpg"
-        imageAlt={copy(
+        image={hero.src}
+        imageAlt={hero.custom ? '' : copy(
           'A jebena and cups prepared for an Ethiopian coffee ceremony',
         )}
         crumbs={crumbs}
@@ -114,7 +119,7 @@ export default async function BlogPage({
           'Most of these articles started as an answer to a guest question. Ask us yours and it may well become the next one.',
         )}
         secondary={{ label: copy('Browse Tours'), href: '/tours' }}
-        image="https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/simien-trek.jpg"
+        image={cta.src}
       />
     </>
   )

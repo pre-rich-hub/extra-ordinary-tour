@@ -142,7 +142,7 @@ toursRouter.post(
               skipDuplicates: true,
             },
           },
-          gallery: { createMany: { data: imagePaths.map((imageUrl) => ({ imageUrl })) } },
+          gallery: { createMany: { data: imagePaths.map((imageUrl, sortOrder) => ({ imageUrl, sortOrder })) } },
           ...(categoryIds.length
             ? {
                 categories: {
@@ -224,7 +224,13 @@ toursRouter.put(
       }
 
       if (imagePaths.length) {
-        await tx.gallery.createMany({ data: imagePaths.map((imageUrl) => ({ imageUrl, tourId: id })) });
+        // New photos go after the existing ones so they never displace the
+        // cover the admin chose.
+        const last = await tx.gallery.aggregate({ where: { tourId: id }, _max: { sortOrder: true } });
+        const start = (last._max.sortOrder ?? -1) + 1;
+        await tx.gallery.createMany({
+          data: imagePaths.map((imageUrl, index) => ({ imageUrl, tourId: id, sortOrder: start + index })),
+        });
       }
 
       await tx.tourCategoryJunction.deleteMany({ where: { tourId: id } });

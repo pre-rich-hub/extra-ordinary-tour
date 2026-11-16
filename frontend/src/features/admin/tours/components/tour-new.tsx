@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { Loader2, Plus, X, ArrowUp, ArrowDown } from 'lucide-react'
 import { adminRequest } from '../../lib/api'
+import { uploadGalleryImages } from '../../lib/images'
 import { TourDetailsFields } from './tour-details-fields'
 import { adminPanelClass, adminInputClass, adminLabelClass } from '../../components/admin-primitives'
 
@@ -22,6 +23,9 @@ type ItineraryDay = {
 export function AdminTourNew() {
   const router = useRouter()
   const [submitting, setSubmitting] = useState(false)
+  const [uploadStatus, setUploadStatus] = useState('')
+  // Set when the tour was created but a photo failed, so it is not created twice.
+  const [createdId, setCreatedId] = useState<number | null>(null)
   const [error, setError] = useState('')
   const [optionsLoading, setOptionsLoading] = useState(true)
   const [optionsError, setOptionsError] = useState('')
@@ -137,20 +141,40 @@ export function AdminTourNew() {
     formData.set('tourExcluded', JSON.stringify(excluded.filter(Boolean)))
     formData.set('tourItinerary', JSON.stringify(itinerary))
     formData.set('tourReviews', '0')
+    // Photos are uploaded one at a time once the tour exists, so a batch of
+    // large photos cannot exceed the request size limit.
+    formData.delete('tourImages')
 
+    let created: { id: number }
     try {
-      await adminRequest('/api/v1/admin/tours', {
+      created = await adminRequest<{ id: number }>('/api/v1/admin/tours', {
         method: 'POST',
         body: formData,
       })
-      router.push('/admin/tours')
     } catch (submitError) {
       setError(
         submitError instanceof Error
           ? submitError.message
           : 'Failed to create tour. Please try again.',
       )
+      setSubmitting(false)
+      return
+    }
+
+    try {
+      if (images.length > 0) {
+        await uploadGalleryImages(images, { tourId: created.id }, (done, total) =>
+          setUploadStatus(done < total ? `Uploading photo ${done + 1} of ${total}…` : ''),
+        )
+      }
+      router.push('/admin/tours')
+    } catch (uploadError) {
+      setCreatedId(created.id)
+      setError(
+        `${uploadError instanceof Error ? uploadError.message : 'A photo could not be uploaded.'} The tour was created; open it to add the remaining photos.`,
+      )
     } finally {
+      setUploadStatus('')
       setSubmitting(false)
     }
   }
@@ -486,7 +510,7 @@ export function AdminTourNew() {
             className="block w-full cursor-pointer text-sm text-muted-foreground file:mr-3 file:rounded-lg file:border-0 file:bg-primary/10 file:px-4 file:py-2 file:text-sm file:font-medium file:text-primary hover:file:bg-primary/20"
           />
           <p className="mt-2 text-xs text-muted-foreground">
-            JPG, PNG, WebP, or AVIF. Each image must be 4 MB or smaller.
+            JPG, PNG, WebP, or AVIF. Large phone photos are resized automatically before upload. The first photo becomes the cover.
           </p>
           {images.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-2">
@@ -531,15 +555,25 @@ export function AdminTourNew() {
 
         {/* Submit */}
         <div className="flex items-center gap-3 pt-2">
-          <button
-            type="submit"
-            disabled={submitting || optionsLoading || destinations.length === 0}
-            data-testid="save-tour"
-            className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {submitting && <Loader2 size={16} className="animate-spin" />}
-            {submitting ? 'Creating...' : 'Create Tour'}
-          </button>
+          {createdId ? (
+            <button
+              type="button"
+              onClick={() => router.push(`/admin/tours/${createdId}`)}
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              Open the saved tour
+            </button>
+          ) : (
+            <button
+              type="submit"
+              disabled={submitting || optionsLoading || destinations.length === 0}
+              data-testid="save-tour"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {submitting && <Loader2 size={16} className="animate-spin" />}
+              {submitting ? uploadStatus || 'Creating...' : 'Create Tour'}
+            </button>
+          )}
           <button
             type="button"
             onClick={() => router.push('/admin/tours')}

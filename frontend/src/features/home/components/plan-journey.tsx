@@ -4,7 +4,7 @@ import { Check } from 'lucide-react'
 import { EnquiryForm } from '@/features/enquiry/components/enquiry-form'
 import { Reveal } from '@/components/ui/reveal'
 
-export function PlanJourney() {
+export function PlanJourney({ image }: { image: string }) {
   const copy = useCopy()
 
   return (
@@ -14,7 +14,7 @@ export function PlanJourney() {
     >
       <div className="absolute inset-0 opacity-15">
         <Image
-          src="https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/lalibela-landscape.jpg"
+          src={image}
           alt=""
           aria-hidden
           fill

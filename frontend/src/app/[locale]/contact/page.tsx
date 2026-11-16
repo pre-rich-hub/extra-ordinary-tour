@@ -7,6 +7,7 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { pageGraph } from '@/lib/seo/schema'
 import type { Metadata } from 'next'
 import { PageHero } from '@/components/layout/page-hero'
+import { getSiteSettings, pageImage } from '@/features/site/server/settings'
 import { Reveal } from '@/components/ui/reveal'
 import { EnquiryForm } from '@/features/enquiry/components/enquiry-form'
 import { ContactDetails } from '@/features/contact/components/contact-details'
@@ -51,6 +52,9 @@ export default async function ContactPage({
     { label: copy('Contact') },
   ]
 
+  const site = await getSiteSettings()
+  const hero = pageImage(site, 'contact.hero')
+
   return (
     <>
       <JsonLd
@@ -68,8 +72,8 @@ export default async function ContactPage({
         lede={copy(
           'Questions, or ready to plan your Ethiopian adventure? Write to our team in Lalibela and we will reply personally, usually the same day.',
         )}
-        image="https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/simien-trek.jpg"
-        imageAlt={copy(
+        image={hero.src}
+        imageAlt={hero.custom ? '' : copy(
           'The escarpment of the Simien Mountains in the Ethiopian highlands',
         )}
         crumbs={crumbs}
