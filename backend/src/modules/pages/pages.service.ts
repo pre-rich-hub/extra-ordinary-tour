@@ -8,8 +8,17 @@ import { imageUrlSchema } from "../site-settings/site-settings.service.js";
 // admin has saved a change. "Reset to original" deletes the row.
 const legalPages = ["termsAndConditions", "privacyPolicy"] as const;
 const guidePages = ["travelGuide", "aboutEthiopia"] as const;
+// Lists of similar items shown inside other pages.
+const listPages = [
+  "homeWhyUs",
+  "homeExperiences",
+  "aboutOfferings",
+  "aboutValues",
+  "aboutPlaces",
+  "contactFaq",
+] as const;
 
-export const pageKeys = [...legalPages, ...guidePages] as const;
+export const pageKeys = [...legalPages, ...guidePages, ...listPages] as const;
 export type PageKey = (typeof pageKeys)[number];
 export const pageKeySchema = z.enum(pageKeys);
 
@@ -110,8 +119,95 @@ export const guidePageSchema = z
     "Each section needs a different id",
   );
 
-function schemaFor(key: PageKey) {
-  return (legalPages as readonly string[]).includes(key) ? legalDocumentSchema : guidePageSchema;
+const hrefSchema = z
+  .string()
+  .trim()
+  .min(1, "Add a link")
+  .max(500)
+  .refine(
+    (value) => value.startsWith("/") || /^https?:\/\/\S+$/i.test(value),
+    "Links must start with / or https://",
+  );
+
+// The seven reasons are matched to the homepage by their icon, so the list
+// keeps its icons; only the words and photos change.
+const whyUsIcons = ["local", "tailored", "handled", "support", "safety", "responsible", "explore"] as const;
+
+const listSchemas = {
+  homeWhyUs: z
+    .array(
+      z
+        .object({
+          icon: z.enum(whyUsIcons),
+          label: line(60),
+          image: imageUrlSchema,
+          position: optionalText(60),
+          place: line(120),
+          title: line(120),
+          text: line(1000),
+          body: optionalText(2000),
+        })
+        .strict(),
+    )
+    .length(whyUsIcons.length, "Keep all seven reasons")
+    .refine(
+      (items) => new Set(items.map((i) => i.icon)).size === items.length,
+      "Each reason must appear once",
+    ),
+  homeExperiences: z
+    .array(
+      z
+        .object({
+          kicker: line(80),
+          title: line(120),
+          text: line(1000),
+          image: imageUrlSchema,
+          href: hrefSchema,
+        })
+        .strict(),
+    )
+    .min(1, "Add at least one experience")
+    .max(20),
+  aboutOfferings: z
+    .array(
+      z
+        .object({ title: line(120), text: line(500), image: imageUrlSchema, href: hrefSchema })
+        .strict(),
+    )
+    .length(6, "Keep all six tiles"),
+  aboutValues: z
+    .array(z.object({ title: line(120), text: line(1000) }).strict())
+    .min(1, "Add at least one principle")
+    .max(12),
+  aboutPlaces: z
+    .array(z.object({ name: line(60) }).strict())
+    .min(1, "Add at least one place")
+    .max(40),
+  contactFaq: z
+    .array(
+      z
+        .object({
+          question: line(300),
+          answer: line(3000),
+          linkLabel: optionalText(120),
+          linkHref: z
+            .union([z.literal(""), hrefSchema])
+            .optional()
+            .transform((value) => (value ? value : undefined)),
+        })
+        .strict()
+        .refine((item) => !item.linkLabel === !item.linkHref, {
+          message: "A link needs both its text and its address",
+        }),
+    )
+    .min(1, "Add at least one question")
+    .max(40),
+} satisfies Record<(typeof listPages)[number], z.ZodTypeAny>;
+
+function schemaFor(key: PageKey): z.ZodTypeAny {
+  if ((legalPages as readonly string[]).includes(key)) return legalDocumentSchema;
+  if ((guidePages as readonly string[]).includes(key)) return guidePageSchema;
+  return listSchemas[key as keyof typeof listSchemas];
 }
 
 /** Validate and tidy a page before it is stored. Throws a ZodError when invalid. */

@@ -309,6 +309,31 @@ export const textPages: TextPage[] = [
           { key: 'about.founder.role', label: 'Role', default: 'Founder & Tour Specialist' },
         ],
       },
+      {
+        title: 'What we do',
+        hint: 'The heading above the six photo tiles. The tiles are edited on the Pages screen.',
+        fields: [
+          { key: 'about.offerings.eyebrow', label: 'Small heading', default: 'What we do' },
+          { key: 'about.offerings.title', label: 'Title (first part)', default: 'One country, ' },
+          { key: 'about.offerings.titleAccent', label: 'Title (green italic part)', default: 'many journeys' },
+        ],
+      },
+      {
+        title: 'What we never compromise on',
+        hint: 'The heading beside the numbered principles. The principles are edited on the Pages screen.',
+        fields: [
+          { key: 'about.values.eyebrow', label: 'Small heading', default: 'Why travel with us' },
+          { key: 'about.values.title', label: 'Title (first part)', default: 'What we ' },
+          { key: 'about.values.titleAccent', label: 'Title (green italic part)', default: 'never compromise on' },
+          {
+            key: 'about.values.text',
+            label: 'Text',
+            long: true,
+            default:
+              'Five principles guide every itinerary we create, every guide we work with and every experience we share with you in Ethiopia.',
+          },
+        ],
+      },
       banner('about', {
         eyebrow: slogan,
         title: 'Start with a conversation',
@@ -480,6 +505,14 @@ export const textPages: TextPage[] = [
         ['support', 'Support', '24/7'],
         ['tours', 'Tours', 'Private & Group'],
       ]),
+      {
+        title: 'Planning questions',
+        hint: 'The heading above the questions. The questions are edited on the Pages screen.',
+        fields: [
+          { key: 'contact.faq.eyebrow', label: 'Small heading', default: 'Planning Questions' },
+          { key: 'contact.faq.title', label: 'Title', default: 'What travellers ask before they write' },
+        ],
+      },
       seo('contact', {
         title: "Contact Us: Plan Your Ethiopia Tour",
         description:

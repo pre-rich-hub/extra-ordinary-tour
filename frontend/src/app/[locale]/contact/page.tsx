@@ -8,7 +8,9 @@ import { pageGraph } from '@/lib/seo/schema'
 import type { Metadata } from 'next'
 import { PageHero } from '@/components/layout/page-hero'
 import { getSiteSettings, pageImage } from '@/features/site/server/settings'
-import { createPageText } from '@/features/site/page-text'
+import { createPageText, textGroup } from '@/features/site/page-text'
+import { getEditedPage, getPromisesData } from '@/features/site/server/pages'
+import { faqItems } from '@/features/contact/data/faq'
 import { Reveal } from '@/components/ui/reveal'
 import { EnquiryForm } from '@/features/enquiry/components/enquiry-form'
 import { ContactDetails } from '@/features/contact/components/contact-details'
@@ -100,10 +102,13 @@ export default async function ContactPage({
       <ReviewHighlights />
 
       {/* Planning questions */}
-      <ContactFaq />
+      <ContactFaq
+        items={(await getEditedPage('contactFaq')) ?? faqItems}
+        text={textGroup(text, 'contact.faq', ['eyebrow', 'title'])}
+      />
 
       {/* Promises */}
-      <ContactPromises />
+      <ContactPromises promises={await getPromisesData(locale)} />
     </>
   )
 }

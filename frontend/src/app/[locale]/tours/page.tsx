@@ -14,6 +14,7 @@ import { SectionHeading } from '@/components/ui/section-heading'
 import { ToursGrid } from '@/features/tours/components/tours-grid'
 import { toCardData } from '@/features/tours/types'
 import { CtaBand } from '@/components/layout/cta-band'
+import { getPromisesData } from '@/features/site/server/pages'
 import { JourneyPromises } from '@/features/tours/components/journey-promises'
 
 export async function generateMetadata({
@@ -104,7 +105,7 @@ export default async function ToursPage({
       />
 
       {/* Promises */}
-      <JourneyPromises />
+      <JourneyPromises promises={await getPromisesData(locale)} />
     </>
   )
 }

@@ -12,6 +12,8 @@ import { getDestinationsData } from '@/features/destinations/server/catalog'
 import { getGalleryData } from '@/features/home/server/gallery'
 import { createPageText, textGroup } from '@/features/site/page-text'
 import { getSiteSettings, pageImage } from '@/features/site/server/settings'
+import { getEditedPage } from '@/features/site/server/pages'
+import { experiences } from '@/features/home/data/experiences'
 import { Hero } from '@/features/home/components/hero'
 import { WhyTravel } from '@/features/home/components/why-travel'
 import { SignatureDestinations } from '@/features/home/components/signature-destinations'
@@ -75,6 +77,7 @@ export default async function Page({
         text={textGroup(text, 'home.tours', ['eyebrow', 'title', 'text', 'link'])}
       />
       <Experiences
+        experiences={(await getEditedPage('homeExperiences')) ?? experiences}
         text={textGroup(text, 'home.experiences', ['eyebrow', 'title', 'titleAccent', 'text', 'link'])}
       />
       <Reviews />

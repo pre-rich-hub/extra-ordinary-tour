@@ -11,6 +11,8 @@ import {
   isPageKey,
   pageOriginals,
   samePage,
+  type EditablePage,
+  type ListItem,
   type PageContent,
   type PageKey,
 } from '@/features/site/pages'
@@ -24,6 +26,7 @@ import {
 } from '../../components/admin-primitives'
 import { LegalEditor } from './legal-editor'
 import { GuideEditor, isNewSectionId } from './guide-editor'
+import { ListEditor } from './list-editor'
 
 const copyOf = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T
 
@@ -77,7 +80,7 @@ function Editor({ pageKey }: { pageKey: PageKey }) {
   }, [pageKey, original])
 
   const dirty = useMemo(
-    () => Boolean(draft && live && !samePage(clean(pageKey, draft), live)),
+    () => Boolean(draft && live && !samePage(clean(page, draft), live)),
     [draft, live, pageKey],
   )
   const edited = Boolean(live && !samePage(live, original))
@@ -104,7 +107,7 @@ function Editor({ pageKey }: { pageKey: PageKey }) {
       const saved = await adminRequest<PageContent[PageKey]>(`/api/v1/admin/pages/${pageKey}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(clean(pageKey, draft)),
+        body: JSON.stringify(clean(page, draft)),
       })
       setLive(copyOf(saved))
       setDraft(copyOf(saved))
@@ -203,6 +206,12 @@ function Editor({ pageKey }: { pageKey: PageKey }) {
 
       {!draft ? (
         error ? null : <AdminLoading />
+      ) : page.kind === 'list' && page.list ? (
+        <ListEditor
+          value={draft as unknown as ListItem[]}
+          onChange={(next) => update(next as unknown as PageContent[PageKey])}
+          {...page.list}
+        />
       ) : page.kind === 'legal' ? (
         <LegalEditor value={draft as LegalDocument} onChange={update} />
       ) : (
@@ -264,14 +273,29 @@ function slugify(text: string) {
 }
 
 /** Trim the text and drop empty lines, rows and blocks before saving. */
-function clean<K extends PageKey>(key: K, value: PageContent[K]): PageContent[K] {
-  if (Array.isArray(value)) {
+function clean<K extends PageKey>(page: EditablePage, value: PageContent[K]): PageContent[K] {
+  if (page.kind === 'list' && page.list) {
+    const fields = page.list.fields
+    return (value as unknown as ListItem[])
+      .map((entry) => {
+        const next: ListItem = { ...entry }
+        for (const field of fields) {
+          const text = (entry[field.name] ?? '').trim()
+          if (text || !field.optional) next[field.name] = text
+          else delete next[field.name]
+        }
+        return next
+      })
+      .filter((entry) => fields.some((f) => entry[f.name])) as unknown as PageContent[K]
+  }
+  if (page.kind === 'guide') {
     const taken = new Set<string>()
-    const sections = (value as GuideSection[]).map((section) => {
+    const all = value as GuideSection[]
+    const sections = all.map((section) => {
       let id = section.id
       if (isNewSectionId(id)) {
         const slug = slugify(section.label || section.title)
-        if (slug && !taken.has(slug) && !value.some((s) => s.id === slug)) id = slug
+        if (slug && !taken.has(slug) && !all.some((s) => s.id === slug)) id = slug
       }
       taken.add(id)
       const facts = (section.facts ?? [])
@@ -307,10 +331,12 @@ function clean<K extends PageKey>(key: K, value: PageContent[K]): PageContent[K]
 }
 
 /** The API's message plus a pointer to the usual cause, since it names no field. */
-function friendlyError(error: unknown, kind: 'legal' | 'guide'): string {
+function friendlyError(error: unknown, kind: EditablePage['kind']): string {
   const message = error instanceof Error ? error.message : 'Unknown error'
   const hint =
-    kind === 'guide'
+    kind === 'list'
+      ? 'Check that every required box is filled in, photos are set, and links start with / or https://.'
+      : kind === 'guide'
       ? 'Check that every section has a menu label, a small heading, a title and some text, and that links start with / or https://.'
       : 'Check that the document title and every section heading are filled in, and that tables have a header row.'
   return `The page was not saved: ${message}. ${hint}`

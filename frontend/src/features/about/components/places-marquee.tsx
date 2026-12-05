@@ -1,20 +1,7 @@
 import { useCopy } from '@/i18n/copy'
-const places = [
-  'Lalibela',
-  'Gondar',
-  'Axum',
-  'Simien Mountains',
-  'Lake Tana',
-  'Harar',
-  'Danakil Depression',
-  'Omo Valley',
-  'Bale Mountains',
-  'Gheralta',
-  'Addis Ababa',
-  'Konso',
-]
+import type { Place } from '../data/about-lists'
 
-export function PlacesMarquee() {
+export function PlacesMarquee({ places }: { places: Place[] }) {
   const copy = useCopy()
 
   return (
@@ -29,10 +16,10 @@ export function PlacesMarquee() {
             aria-hidden={repeat === 1 || undefined}
             className="flex shrink-0 items-center"
           >
-            {places.map((p) => (
-              <li key={p} className="flex items-center">
+            {places.map((p, i) => (
+              <li key={i} className="flex items-center">
                 <span className="whitespace-nowrap px-8 font-serif text-3xl italic text-espresso/80 sm:px-12 sm:text-5xl">
-                  {copy(p)}
+                  {copy(p.name)}
                 </span>
                 <span aria-hidden className="h-2 w-2 rotate-45 bg-accent" />
               </li>

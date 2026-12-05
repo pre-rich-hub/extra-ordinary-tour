@@ -11,7 +11,9 @@ import { getDestinationsData } from '@/features/destinations/server/catalog'
 import { getTestimonialsData } from '@/features/reviews/server/catalog'
 import { CtaBand } from '@/components/layout/cta-band'
 import { getSiteSettings, pageImage } from '@/features/site/server/settings'
-import { createPageText } from '@/features/site/page-text'
+import { createPageText, textGroup } from '@/features/site/page-text'
+import { getEditedPage } from '@/features/site/server/pages'
+import { companyValues, places, travelOfferings } from '@/features/about/data/about-lists'
 import { AboutHero } from '@/features/about/components/about-hero'
 import { AboutIntroduction } from '@/features/about/components/about-introduction'
 import { FounderStory } from '@/features/about/components/founder-story'
@@ -105,9 +107,16 @@ export default async function AboutPage({
           role: text('about.founder.role'),
         }}
       />
-      <PlacesMarquee />
-      <TravelOfferings tourCount={tours.length} />
-      <CompanyValues />
+      <PlacesMarquee places={(await getEditedPage('aboutPlaces')) ?? places} />
+      <TravelOfferings
+        tourCount={tours.length}
+        offerings={(await getEditedPage('aboutOfferings')) ?? travelOfferings}
+        text={textGroup(text, 'about.offerings', ['eyebrow', 'title', 'titleAccent'])}
+      />
+      <CompanyValues
+        values={(await getEditedPage('aboutValues')) ?? companyValues}
+        text={textGroup(text, 'about.values', ['eyebrow', 'title', 'titleAccent', 'text'])}
+      />
       <GuestReviews testimonials={testimonials} />
       <CtaBand
         eyebrow={text('about.cta.eyebrow')}

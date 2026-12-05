@@ -168,14 +168,22 @@ function SectionFields({
   )
 }
 
-function ImageField({
+export function ImageField({
   image,
   alt,
   onChange,
+  label = 'Photo',
+  withAlt = true,
+  removable = true,
 }: {
   image?: string
   alt?: string
   onChange: (image: string | undefined, alt: string | undefined) => void
+  label?: string
+  /** Ask for a photo description. */
+  withAlt?: boolean
+  /** Offer “Remove photo”; off where a photo is required. */
+  removable?: boolean
 }) {
   const fileRef = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState(false)
@@ -203,7 +211,7 @@ function ImageField({
 
   return (
     <div>
-      <span className={adminLabelClass}>Photo</span>
+      <span className={adminLabelClass}>{label}</span>
       <div className="flex flex-wrap items-start gap-4">
         <div className="relative aspect-[4/3] w-48 overflow-hidden rounded-lg border border-border bg-muted">
           {image ? (
@@ -249,7 +257,7 @@ function ImageField({
             >
               <Link2 size={14} /> Paste link
             </button>
-            {image && (
+            {image && removable && (
               <button
                 type="button"
                 disabled={busy}
@@ -284,7 +292,7 @@ function ImageField({
             </div>
           )}
           {error && <p className="text-xs text-destructive">{error}</p>}
-          {image && (
+          {image && withAlt && (
             <TextField
               label="Photo description"
               hint="Describes the photo for screen readers and search engines."

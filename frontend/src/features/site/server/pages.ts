@@ -2,6 +2,8 @@ import 'server-only'
 import { cache } from 'react'
 import { request } from '@/lib/api/client'
 import { pageOriginals, samePage, type PageContent, type PageKey } from '../pages'
+import { getWhyUs } from '@/features/about/data/localized'
+import type { AppLocale } from '@/i18n/routing'
 
 /**
  * The admin's saved version of a content page, or null while the page shows
@@ -26,3 +28,13 @@ export const getEditedPage = cache(
     }
   },
 )
+
+/** The reasons to travel with us: the admin's version, or the translated original. */
+export async function getWhyUsData(locale: AppLocale) {
+  return (await getEditedPage('homeWhyUs')) ?? getWhyUs(locale)
+}
+
+/** The first four reasons, as the promises on the Tours and Contact pages. */
+export async function getPromisesData(locale: AppLocale) {
+  return (await getWhyUsData(locale)).slice(0, 4).map(({ title, text }) => ({ title, text }))
+}

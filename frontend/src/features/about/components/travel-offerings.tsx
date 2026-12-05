@@ -3,63 +3,38 @@ import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Reveal } from '@/components/ui/reveal'
+import type { TravelOffering } from '../data/about-lists'
 
-const offerings = [
-  {
-    title: 'The Historic Route',
-    text: 'Axum, Lalibela, Gondar, Lake Tana and the cliff churches of Tigray.',
-    image: 'https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/v1793096397/gondar-fasil-ghebbi-walls.jpg',
-    href: '/tours/10-day-historic-route',
-    span: 'sm:col-span-2 sm:row-span-2 lg:col-span-7',
-  },
-  {
-    title: 'Omo Valley Cultures',
-    text: 'Markets, villages and ceremonies with the peoples of the south.',
-    image: 'https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/v1793014223/omo-village-women-group.jpg',
-    href: '/tours/6-day-omo-valley-tribal-and-cultural',
-    span: 'lg:col-span-5',
-  },
-  {
-    title: 'Danakil Depression',
-    text: 'Erta Ale’s lava lake, Dallol and the salt caravans.',
-    image: 'https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/v1793096397/danakil-dallol-pools-visitors.jpg',
-    href: '/tours/3-day-afar-danakil-from-addis',
-    span: 'lg:col-span-5',
-  },
-  {
-    title: 'Trekking & Wildlife',
-    text: 'The Simien and Bale Mountains, gelada, walia ibex and the Ethiopian wolf.',
-    image: 'https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/v1793096397/simien-escarpment-view.jpg',
-    href: '/tours/5-day-simien-mountains-trek',
-    span: 'lg:col-span-4',
-  },
-  {
-    title: 'Festivals & Coffee',
-    text: 'Timkat, Genna and Meskel, and the coffee lands of the south.',
-    image: 'https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/v1793096397/lalibela-genna-crowd-panorama.jpg',
-    href: '/tours/8-day-north-with-timkat-festival',
-    span: 'lg:col-span-4',
-  },
-  {
-    title: 'Addis Ababa & Day Trips',
-    text: 'City tours, layovers and excursions from the capital.',
-    image: 'https://res.cloudinary.com/oyw9kdvp/image/upload/f_auto,q_auto,c_limit,w_1200/addis-trinity.jpg',
-    href: '/tours/addis-ababa-full-day-city-tour',
-    span: 'sm:col-span-2 lg:col-span-4',
-  },
+// Mosaic position of each tile, by order: one large tile, then smaller ones.
+const spans = [
+  'sm:col-span-2 sm:row-span-2 lg:col-span-7',
+  'lg:col-span-5',
+  'lg:col-span-5',
+  'lg:col-span-4',
+  'lg:col-span-4',
+  'sm:col-span-2 lg:col-span-4',
 ]
 
-export function TravelOfferings({ tourCount }: { tourCount: number }) {
+export function TravelOfferings({
+  tourCount,
+  offerings,
+  text,
+}: {
+  tourCount: number
+  offerings: TravelOffering[]
+  /** Already translated, or the admin's own text. */
+  text: { eyebrow: string; title: string; titleAccent: string }
+}) {
   const copy = useCopy()
 
   return (
     <section className="shell py-24 sm:py-28 lg:py-36">
       <Reveal className="mb-14 grid gap-6 lg:mb-16 lg:grid-cols-[1fr_auto] lg:items-end">
         <div className="max-w-2xl">
-          <p className="eyebrow mb-6 text-accent">{copy('What we do')}</p>
+          <p className="eyebrow mb-6 text-accent">{text.eyebrow}</p>
           <h2 className="text-balance font-serif text-4xl leading-[1.05] text-foreground sm:text-5xl lg:text-6xl">
-            {copy('One country, ')}
-            <em className="italic text-primary">{copy('many journeys')}</em>
+            {text.title}{' '}
+            <em className="italic text-primary">{text.titleAccent}</em>
           </h2>
         </div>
         <Link
@@ -75,9 +50,9 @@ export function TravelOfferings({ tourCount }: { tourCount: number }) {
       <div className="grid auto-rows-[260px] gap-4 sm:auto-rows-[300px] sm:grid-cols-2 sm:gap-5 lg:auto-rows-[280px] lg:grid-cols-12">
         {offerings.map((o, i) => (
           <Reveal
-            key={o.title}
+            key={i}
             delay={(i % 3) * 90}
-            className={`h-full ${o.span}`}
+            className={`h-full ${spans[i] ?? 'lg:col-span-4'}`}
           >
             <Link
               href={o.href}

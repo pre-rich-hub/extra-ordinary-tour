@@ -1,13 +1,10 @@
-import { useLocale } from 'next-intl'
-import type { AppLocale } from '@/i18n/routing'
 import { useCopy } from '@/i18n/copy'
 import { Reveal } from '@/components/ui/reveal'
 import { SectionHeading } from '@/components/ui/section-heading'
-import { getPromises } from '@/features/about/data/localized'
+import type { BrandPromise } from '@/features/about/types'
 
-export function ContactPromises() {
+export function ContactPromises({ promises }: { promises: BrandPromise[] }) {
   const copy = useCopy()
-  const promises = getPromises(useLocale() as AppLocale)
 
   return (
     <section className="shell py-16 sm:py-20 lg:py-28">
