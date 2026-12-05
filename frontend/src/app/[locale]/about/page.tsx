@@ -9,9 +9,9 @@ import type { Metadata } from 'next'
 import { getToursData } from '@/features/tours/server/catalog'
 import { getDestinationsData } from '@/features/destinations/server/catalog'
 import { getTestimonialsData } from '@/features/reviews/server/catalog'
-import { slogan } from '@/config/site'
 import { CtaBand } from '@/components/layout/cta-band'
 import { getSiteSettings, pageImage } from '@/features/site/server/settings'
+import { createPageText } from '@/features/site/page-text'
 import { AboutHero } from '@/features/about/components/about-hero'
 import { AboutIntroduction } from '@/features/about/components/about-introduction'
 import { FounderStory } from '@/features/about/components/founder-story'
@@ -57,6 +57,7 @@ export default async function AboutPage({
   ])
 
   const site = await getSiteSettings()
+  const text = createPageText(site.text, copy)
   const hero = pageImage(site, 'about.hero')
   const cta = pageImage(site, 'about.cta')
 
@@ -75,21 +76,42 @@ export default async function AboutPage({
         tourCount={tours.length}
         destinationCount={destinations.length}
         image={hero}
+        text={{
+          eyebrow: text('about.hero.eyebrow'),
+          title: text('about.hero.title'),
+          titleAccent: text('about.hero.titleAccent'),
+          lede: text('about.hero.lede'),
+        }}
       />
-      <AboutIntroduction />
-      <FounderStory />
+      <AboutIntroduction
+        text={{
+          eyebrow: text('about.intro.eyebrow'),
+          title: text('about.intro.title'),
+          titleAccent: text('about.intro.titleAccent'),
+          paragraphs: [text('about.intro.paragraph1'), text('about.intro.paragraph2')],
+          quote: text('about.intro.quote'),
+        }}
+      />
+      <FounderStory
+        text={{
+          eyebrow: text('about.founder.eyebrow'),
+          title: text('about.founder.title'),
+          paragraphs: [text('about.founder.paragraph1'), text('about.founder.paragraph2')],
+          credentials: [1, 2, 3, 4].map((n) => text(`about.founder.credential${n}`)),
+          name: text('about.founder.name'),
+          role: text('about.founder.role'),
+        }}
+      />
       <PlacesMarquee />
       <TravelOfferings tourCount={tours.length} />
       <CompanyValues />
       <GuestReviews testimonials={testimonials} />
       <CtaBand
-        eyebrow={copy(slogan)}
-        title={copy('Start with a conversation')}
-        text={copy(
-          'Tell us how much time you have and what draws you to Ethiopia. Our team in Lalibela will reply within a day with honest advice and a first outline of your journey.',
-        )}
-        primary={{ label: copy('Plan your journey'), href: '/contact' }}
-        secondary={{ label: copy('Browse tours'), href: '/tours' }}
+        eyebrow={text('about.cta.eyebrow')}
+        title={text('about.cta.title')}
+        text={text('about.cta.text')}
+        primary={{ label: text('about.cta.primaryLabel'), href: text('about.cta.primaryHref') }}
+        secondary={{ label: text('about.cta.secondaryLabel'), href: text('about.cta.secondaryHref') }}
         image={cta.src}
       />
     </>

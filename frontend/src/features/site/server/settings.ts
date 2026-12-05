@@ -24,6 +24,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
       images: data?.images ?? {},
       footer: data?.footer ?? {},
       options: data?.options ?? {},
+      text: data?.text ?? {},
     }
   } catch {
     return emptySiteSettings

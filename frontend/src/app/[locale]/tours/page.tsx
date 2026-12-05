@@ -9,6 +9,7 @@ import type { Metadata } from 'next'
 import { getToursData } from '@/features/tours/server/catalog'
 import { PageHero } from '@/components/layout/page-hero'
 import { getSiteSettings, pageImage } from '@/features/site/server/settings'
+import { createPageText } from '@/features/site/page-text'
 import { SectionHeading } from '@/components/ui/section-heading'
 import { ToursGrid } from '@/features/tours/components/tours-grid'
 import { toCardData } from '@/features/tours/types'
@@ -51,6 +52,7 @@ export default async function ToursPage({
   const crumbs = [{ label: copy('Home'), href: '/' }, { label: copy('Tours') }]
 
   const site = await getSiteSettings()
+  const text = createPageText(site.text, copy)
   const hero = pageImage(site, 'tours.hero')
   const cta = pageImage(site, 'tours.cta')
 
@@ -66,11 +68,9 @@ export default async function ToursPage({
         })}
       />
       <PageHero
-        eyebrow={copy('Tours & Journeys')}
-        title={copy('Every way to experience Ethiopia')}
-        lede={copy(
-          'From day trips out of Addis Ababa to three-week expeditions, choose a package as it stands or let us adapt it to your dates, interests and budget.',
-        )}
+        eyebrow={text('tours.hero.eyebrow')}
+        title={text('tours.hero.title')}
+        lede={text('tours.hero.lede')}
         image={hero.src}
         imageAlt={hero.custom ? '' : copy(
           'Bete Giyorgis, the rock-hewn Church of St George in Lalibela, standing in the trench carved around it',
@@ -98,11 +98,9 @@ export default async function ToursPage({
 
       {/* Create your own */}
       <CtaBand
-        title={copy('Or create your own journey')}
-        text={copy(
-          'Many of our guests combine several tours to experience more of Ethiopia in one trip. Tell us what interests you and our team will design a personalized itinerary around your travel dates, pace and preferences.',
-        )}
-        secondary={{ label: copy('See Destinations'), href: '/destinations' }}
+        title={text('tours.cta.title')}
+        text={text('tours.cta.text')}
+        secondary={{ label: text('tours.cta.secondaryLabel'), href: text('tours.cta.secondaryHref') }}
         image={cta.src}
       />
 

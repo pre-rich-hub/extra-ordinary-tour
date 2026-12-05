@@ -24,7 +24,7 @@ const navItems = [
   { href: '/admin/destinations', label: 'Destinations', icon: MapPin },
   { href: '/admin/blog', label: 'Travel Journey', icon: FileText },
   { href: '/admin/pages', label: 'Pages', icon: BookOpen },
-  { href: '/admin/site', label: 'Site Images & Footer', icon: Images },
+  { href: '/admin/site', label: 'Site Content', icon: Images },
   { href: '/admin/contacts', label: 'Contacts', icon: MessageSquare },
   { href: '/admin/subscribers', label: 'Subscribers', icon: Users },
 ]

@@ -8,6 +8,7 @@ import { pageGraph } from '@/lib/seo/schema'
 import type { Metadata } from 'next'
 import { PageHero } from '@/components/layout/page-hero'
 import { getSiteSettings, pageImage } from '@/features/site/server/settings'
+import { createPageText } from '@/features/site/page-text'
 import { Reveal } from '@/components/ui/reveal'
 import { PostCard } from '@/features/blog/components/post-card'
 import { PostsGrid } from '@/features/blog/components/posts-grid'
@@ -57,6 +58,7 @@ export default async function BlogPage({
   ]
 
   const site = await getSiteSettings()
+  const text = createPageText(site.text, copy)
   const hero = pageImage(site, 'blog.hero')
   const cta = pageImage(site, 'blog.cta')
 
@@ -72,11 +74,9 @@ export default async function BlogPage({
         })}
       />
       <PageHero
-        eyebrow={copy('The Travel Journal')}
-        title={copy('Ethiopia travel guides & stories')}
-        lede={copy(
-          'Written by the people who run these journeys: when to come, what to pack, where to go and the festivals worth planning around.',
-        )}
+        eyebrow={text('blog.hero.eyebrow')}
+        title={text('blog.hero.title')}
+        lede={text('blog.hero.lede')}
         image={hero.src}
         imageAlt={hero.custom ? '' : copy(
           'A jebena and cups prepared for an Ethiopian coffee ceremony',
@@ -114,11 +114,9 @@ export default async function BlogPage({
       <NewsletterSection />
 
       <CtaBand
-        title={copy('Read something that changed your mind?')}
-        text={copy(
-          'Most of these articles started as an answer to a guest question. Ask us yours and it may well become the next one.',
-        )}
-        secondary={{ label: copy('Browse Tours'), href: '/tours' }}
+        title={text('blog.cta.title')}
+        text={text('blog.cta.text')}
+        secondary={{ label: text('blog.cta.secondaryLabel'), href: text('blog.cta.secondaryHref') }}
         image={cta.src}
       />
     </>

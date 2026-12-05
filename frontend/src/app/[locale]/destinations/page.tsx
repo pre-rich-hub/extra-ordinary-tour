@@ -8,6 +8,7 @@ import { pageGraph } from '@/lib/seo/schema'
 import type { Metadata } from 'next'
 import { PageHero } from '@/components/layout/page-hero'
 import { getSiteSettings, pageImage } from '@/features/site/server/settings'
+import { createPageText } from '@/features/site/page-text'
 import { CtaBand } from '@/components/layout/cta-band'
 import { getDestinationsData } from '@/features/destinations/server/catalog'
 import { DestinationCollection } from '@/features/destinations/components/destination-collection'
@@ -52,6 +53,7 @@ export default async function DestinationsPage({
   ]
 
   const site = await getSiteSettings()
+  const text = createPageText(site.text, copy)
   const hero = pageImage(site, 'destinations.hero')
   const cta = pageImage(site, 'destinations.cta')
 
@@ -67,11 +69,9 @@ export default async function DestinationsPage({
         })}
       />
       <PageHero
-        eyebrow={copy('Where We Travel')}
-        title={copy('Discover the Land of Origins')}
-        lede={copy(
-          'From ancient rock-hewn churches and royal castles to Afro-alpine plateaus, volcanic landscapes, the rich cultural traditions of the Omo Valley and festivals rooted in centuries of history, Ethiopia offers extraordinary discoveries at every turn.',
-        )}
+        eyebrow={text('destinations.hero.eyebrow')}
+        title={text('destinations.hero.title')}
+        lede={text('destinations.hero.lede')}
         image={hero.src}
         imageAlt={hero.custom ? '' : copy(
           'The castle of Fasilides in the royal enclosure of Gondar',
@@ -88,11 +88,9 @@ export default async function DestinationsPage({
       <DestinationCollection destinations={destinations} />
 
       <CtaBand
-        title={copy('Not sure where to begin?')}
-        text={copy(
-          'Send us a sentence about the trip you have in mind (the season, the pace, what draws you to Ethiopia) and our team will come back with two or three routes worth considering.',
-        )}
-        secondary={{ label: copy('Browse Tours'), href: '/tours' }}
+        title={text('destinations.cta.title')}
+        text={text('destinations.cta.text')}
+        secondary={{ label: text('destinations.cta.secondaryLabel'), href: text('destinations.cta.secondaryHref') }}
         image={cta.src}
       />
     </>

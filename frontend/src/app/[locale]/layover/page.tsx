@@ -9,6 +9,7 @@ import type { Metadata } from 'next'
 import { getLayoverPackagesData } from '@/features/layover/server/catalog'
 import { PageHero } from '@/components/layout/page-hero'
 import { getSiteSettings, pageImage } from '@/features/site/server/settings'
+import { createPageText } from '@/features/site/page-text'
 import { CtaBand } from '@/components/layout/cta-band'
 import { hasPrice, priceShort } from '@/features/tours/lib/format'
 import { LayoverPackages } from '@/features/layover/components/layover-packages'
@@ -60,6 +61,7 @@ export default async function LayoverPage({
   ]
 
   const site = await getSiteSettings()
+  const text = createPageText(site.text, copy)
   const hero = pageImage(site, 'layover.hero')
   const cta = pageImage(site, 'layover.cta')
 
@@ -74,11 +76,9 @@ export default async function LayoverPage({
         })}
       />
       <PageHero
-        eyebrow={copy('Addis Ababa Layover Tours')}
-        title={copy('Six hours in Addis is more than a stopover')}
-        lede={copy(
-          "With Ethiopian Airlines connecting travellers across Africa and beyond, a long layover in Addis Ababa can become an opportunity to discover Ethiopia's capital. Enjoy a private city tour with airport pickup and drop-off, explore local landmarks, experience Ethiopian coffee culture and return to the airport with sufficient time for your onward flight.",
-        )}
+        eyebrow={text('layover.hero.eyebrow')}
+        title={text('layover.hero.title')}
+        lede={text('layover.hero.lede')}
         image={hero.src}
         imageAlt={hero.custom ? '' : copy(
           'An Ethiopian Airlines plane over the runway, with the airport terminal behind',
@@ -106,12 +106,10 @@ export default async function LayoverPage({
       <LayoverEnquiry packages={packages} />
 
       <CtaBand
-        title={copy('Long stopover? Discover Lalibela.')}
-        text={copy(
-          "With two nights in Ethiopia, you may have time to fly to Lalibela, explore its remarkable rock-hewn churches and experience the town's unique atmosphere before returning to Addis Ababa for your onward flight. We will help coordinate flights, accommodation and sightseeing around your schedule, subject to flight availability.",
-        )}
-        primary={{ label: copy('Plan a Stopover'), href: '/contact' }}
-        secondary={{ label: copy('See Tours'), href: '/tours' }}
+        title={text('layover.cta.title')}
+        text={text('layover.cta.text')}
+        primary={{ label: text('layover.cta.primaryLabel'), href: text('layover.cta.primaryHref') }}
+        secondary={{ label: text('layover.cta.secondaryLabel'), href: text('layover.cta.secondaryHref') }}
         image={cta.src}
       />
     </>

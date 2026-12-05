@@ -1,9 +1,19 @@
 import { useCopy } from '@/i18n/copy'
 import Image from 'next/image'
 import { Reveal } from '@/components/ui/reveal'
-import { slogan } from '@/config/site'
 
-export function AboutIntroduction() {
+export function AboutIntroduction({
+  text,
+}: {
+  /** Already translated, or the admin's own text. */
+  text: {
+    eyebrow: string
+    title: string
+    titleAccent: string
+    paragraphs: string[]
+    quote: string
+  }
+}) {
   const copy = useCopy()
 
   return (
@@ -14,27 +24,18 @@ export function AboutIntroduction() {
       />
       <div className="shell relative grid gap-16 py-24 sm:py-28 lg:grid-cols-[1.05fr_1fr] lg:gap-20 lg:py-36">
         <Reveal>
-          <p className="eyebrow mb-6 text-accent">{copy('Who we are')}</p>
+          <p className="eyebrow mb-6 text-accent">{text.eyebrow}</p>
           <h2 className="text-balance font-serif text-4xl leading-[1.05] text-foreground sm:text-5xl lg:text-[3.6rem]">
-            {copy('Travel is more than sightseeing.')}{' '}
-            <em className="italic text-primary">
-              {copy('It is a connection to a place and its people.')}
-            </em>
+            {text.title}{' '}
+            <em className="italic text-primary">{text.titleAccent}</em>
           </h2>
           <div className="mt-10 space-y-5 text-pretty leading-relaxed text-muted-foreground sm:text-lg">
-            <p>
-              {copy(
-                "Extraordinary Ethiopia Tours is a locally owned tour operator based in Lalibela, specializing in journeys across Ethiopia. We bring the country's ancient history, diverse cultures and remarkable landscapes to life through thoughtful planning, first-hand local knowledge and personal service.",
-              )}
-            </p>
-            <p>
-              {copy(
-                'We organize tailor-made private tours and carefully coordinated group journeys for solo travellers, couples, families and friends. Whether you are visiting Ethiopia for the first time or returning to discover more, we shape each itinerary around your interests, travel style and budget. You can also combine destinations and experiences to create a single journey that reflects your own vision of Ethiopia.',
-              )}
-            </p>
+            {text.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
           </div>
           <p className="mt-10 border-l-2 border-accent pl-5 font-serif text-2xl italic text-foreground sm:text-[1.7rem]">
-            {copy(slogan)}
+            {text.quote}
           </p>
         </Reveal>
 

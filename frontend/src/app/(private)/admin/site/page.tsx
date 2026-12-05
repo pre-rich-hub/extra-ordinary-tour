@@ -4,7 +4,7 @@ import { AdminLoading } from '@/features/admin/components/admin-primitives'
 import { AdminSiteContent } from '@/features/admin/site/components/site-content'
 
 export const metadata: Metadata = {
-  title: 'Site Images & Footer',
+  title: 'Site Content',
   robots: { index: false, follow: false },
 }
 

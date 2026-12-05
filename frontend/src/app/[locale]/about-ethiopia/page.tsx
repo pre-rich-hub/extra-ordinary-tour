@@ -8,6 +8,7 @@ import { pageGraph } from '@/lib/seo/schema'
 import type { Metadata } from 'next'
 import { PageHero } from '@/components/layout/page-hero'
 import { getSiteSettings, pageImage } from '@/features/site/server/settings'
+import { createPageText } from '@/features/site/page-text'
 import { CtaBand } from '@/components/layout/cta-band'
 import { GuideSections } from '@/components/layout/guide-sections'
 import { SectionNav } from '@/components/ui/section-nav'
@@ -62,6 +63,7 @@ export default async function AboutEthiopiaPage({
   ]
 
   const site = await getSiteSettings()
+  const text = createPageText(site.text, copy)
   const hero = pageImage(site, 'aboutEthiopia.hero')
   const cta = pageImage(site, 'aboutEthiopia.cta')
 
@@ -76,11 +78,9 @@ export default async function AboutEthiopiaPage({
         })}
       />
       <PageHero
-        eyebrow={copy('About Ethiopia')}
-        title={copy('Welcome to Ethiopia, the Land of Origins')}
-        lede={copy(
-          'Discover ancient kingdoms and remarkable rock-hewn churches, mountain peaks rising above the clouds and volcanic deserts below sea level. Explore the traditions of Ethiopia’s many cultural communities and the birthplace of coffee. This is your introduction to the country, its people and the experiences that await you.',
-        )}
+        eyebrow={text('aboutEthiopia.hero.eyebrow')}
+        title={text('aboutEthiopia.hero.title')}
+        lede={text('aboutEthiopia.hero.lede')}
         image={hero.src}
         imageAlt={hero.custom ? '' : copy(
           'The cross-shaped Church of St George carved into the rock at Lalibela',
@@ -96,14 +96,12 @@ export default async function AboutEthiopiaPage({
       <GuideSections sections={sections} />
       <MajorDestinations destinations={featured} />
       <CtaBand
-        title={copy('Ready to see it for yourself?')}
-        text={copy(
-          'Tell us what draws you to Ethiopia and how much time you have. Our team in Lalibela will design a private journey around your interests, pace and preferences.',
-        )}
-        primary={{ label: copy('Plan your journey'), href: '/contact' }}
+        title={text('aboutEthiopia.cta.title')}
+        text={text('aboutEthiopia.cta.text')}
+        primary={{ label: text('aboutEthiopia.cta.primaryLabel'), href: text('aboutEthiopia.cta.primaryHref') }}
         secondary={{
-          label: copy('Read the travel guide'),
-          href: '/travel-guide',
+          label: text('aboutEthiopia.cta.secondaryLabel'),
+          href: text('aboutEthiopia.cta.secondaryHref'),
         }}
         image={cta.src}
       />

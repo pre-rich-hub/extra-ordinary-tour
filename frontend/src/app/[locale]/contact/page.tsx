@@ -8,6 +8,7 @@ import { pageGraph } from '@/lib/seo/schema'
 import type { Metadata } from 'next'
 import { PageHero } from '@/components/layout/page-hero'
 import { getSiteSettings, pageImage } from '@/features/site/server/settings'
+import { createPageText } from '@/features/site/page-text'
 import { Reveal } from '@/components/ui/reveal'
 import { EnquiryForm } from '@/features/enquiry/components/enquiry-form'
 import { ContactDetails } from '@/features/contact/components/contact-details'
@@ -53,6 +54,7 @@ export default async function ContactPage({
   ]
 
   const site = await getSiteSettings()
+  const text = createPageText(site.text, copy)
   const hero = pageImage(site, 'contact.hero')
 
   return (
@@ -67,11 +69,9 @@ export default async function ContactPage({
         })}
       />
       <PageHero
-        eyebrow={copy('Contact Us')}
-        title={copy('Let’s begin your extraordinary journey')}
-        lede={copy(
-          'Questions, or ready to plan your Ethiopian adventure? Write to our team in Lalibela and we will reply personally, usually the same day.',
-        )}
+        eyebrow={text('contact.hero.eyebrow')}
+        title={text('contact.hero.title')}
+        lede={text('contact.hero.lede')}
         image={hero.src}
         imageAlt={hero.custom ? '' : copy(
           'The escarpment of the Simien Mountains in the Ethiopian highlands',

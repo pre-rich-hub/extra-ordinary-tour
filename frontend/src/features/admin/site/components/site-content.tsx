@@ -8,9 +8,11 @@ import { emptySiteSettings, type SiteSettings } from '@/features/site/defaults'
 import { PageImages } from './page-images'
 import { HomeGallery } from './home-gallery'
 import { FooterForm } from './footer-form'
+import { PageTextForm } from './page-text-form'
 
 const tabs = [
   { id: 'photos', label: 'Page photos', description: 'Header photos and bottom banners on each page.' },
+  { id: 'text', label: 'Page text', description: 'Headings, introductions and banner text on each page.' },
   { id: 'gallery', label: 'Homepage gallery', description: 'The photo slideshow on the homepage.' },
   { id: 'footer', label: 'Footer', description: 'Contact details, social links and text at the bottom of every page.' },
 ] as const
@@ -41,8 +43,8 @@ export function AdminSiteContent() {
   return (
     <div className="max-w-5xl p-8">
       <AdminPageHeader
-        title="Site Images & Footer"
-        description="Change the photos and footer on the public website. Changes go live as soon as they are saved."
+        title="Site Content"
+        description="Change the photos, page text and footer on the public website. Changes go live as soon as they are saved."
       />
 
       <div role="tablist" aria-label="Site sections" className="mb-2 flex flex-wrap gap-1 border-b border-border">
@@ -73,6 +75,8 @@ export function AdminSiteContent() {
         error ? null : <AdminLoading />
       ) : tab === 'footer' ? (
         <FooterForm settings={settings} onChange={update} />
+      ) : tab === 'text' ? (
+        <PageTextForm settings={settings} onChange={update} />
       ) : (
         <PageImages settings={settings} onChange={update} />
       )}

@@ -3,14 +3,19 @@ import Image from 'next/image'
 import { Quote } from 'lucide-react'
 import { Reveal } from '@/components/ui/reveal'
 
-const credentials = [
-  'Born in Lalibela',
-  'Licensed tour guide',
-  'Professional tourism qualification',
-  'Personally leads many groups',
-]
-
-export function FounderStory() {
+export function FounderStory({
+  text,
+}: {
+  /** Already translated, or the admin's own text. */
+  text: {
+    eyebrow: string
+    title: string
+    paragraphs: string[]
+    credentials: string[]
+    name: string
+    role: string
+  }
+}) {
   const copy = useCopy()
 
   return (
@@ -44,34 +49,25 @@ export function FounderStory() {
         </Reveal>
 
         <Reveal delay={150}>
-          <p className="eyebrow mb-6 text-accent">{copy('Meet our founder')}</p>
+          <p className="eyebrow mb-6 text-accent">{text.eyebrow}</p>
           <Quote className="h-10 w-10 text-accent/70" strokeWidth={1.2} />
           <blockquote className="mt-4 text-balance font-serif text-3xl italic leading-[1.15] text-background sm:text-4xl lg:text-[2.9rem]">
-            {copy(
-              'Every journey is created with passion, knowledge and a deep connection to Ethiopia.',
-            )}
+            {text.title}
           </blockquote>
 
           <div className="mt-10 space-y-5 text-pretty leading-relaxed text-background/70 sm:text-lg">
-            <p>
-              {copy(
-                'Maereg Tefere was born in the historic town of Lalibela and began his career as a local guide at its world-famous rock-hewn churches. With a professional tourism qualification, an official guiding licence and more than ten years in Ethiopian tourism, he has since led cultural tours, trekking adventures and community-based journeys across the country.',
-              )}
-            </p>
-            <p>
-              {copy(
-                'He still accompanies many groups personally, making sure every guest is comfortable, safe and well looked after, an attention to detail that has earned excellent feedback from travellers around the world.',
-              )}
-            </p>
+            {text.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
           </div>
 
           <ul className="mt-10 flex flex-wrap gap-2.5">
-            {credentials.map((c) => (
+            {text.credentials.map((c) => (
               <li
                 key={c}
                 className="rounded-full border border-background/20 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-background/80 sm:text-[11px]"
               >
-                {copy(c)}
+                {c}
               </li>
             ))}
           </ul>
@@ -89,10 +85,10 @@ export function FounderStory() {
             </span>
             <span>
               <span className="block font-serif text-2xl text-background">
-                {copy('Maereg Tefere')}
+                {text.name}
               </span>
               <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
-                {copy('Founder & Tour Specialist')}
+                {text.role}
               </span>
             </span>
           </div>

@@ -195,6 +195,8 @@ export type SiteSettings = {
   images: Partial<Record<ImageSlot, string>>
   footer: FooterSettings
   options: SiteOptions
+  /** Page text the admin changed, by field key; see page-text.ts. */
+  text: Partial<Record<string, string>>
 }
 
-export const emptySiteSettings: SiteSettings = { images: {}, footer: {}, options: {} }
+export const emptySiteSettings: SiteSettings = { images: {}, footer: {}, options: {}, text: {} }

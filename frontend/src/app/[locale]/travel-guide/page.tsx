@@ -8,6 +8,7 @@ import { pageGraph } from '@/lib/seo/schema'
 import type { Metadata } from 'next'
 import { PageHero } from '@/components/layout/page-hero'
 import { getSiteSettings, pageImage } from '@/features/site/server/settings'
+import { createPageText } from '@/features/site/page-text'
 import { CtaBand } from '@/components/layout/cta-band'
 import { GuideSections } from '@/components/layout/guide-sections'
 import { SectionNav } from '@/components/ui/section-nav'
@@ -52,6 +53,7 @@ export default async function TravelGuidePage({
   ]
 
   const site = await getSiteSettings()
+  const text = createPageText(site.text, copy)
   const hero = pageImage(site, 'travelGuide.hero')
   const cta = pageImage(site, 'travelGuide.cta')
 
@@ -66,11 +68,9 @@ export default async function TravelGuidePage({
         })}
       />
       <PageHero
-        eyebrow={copy('Travel Guide')}
-        title={copy('What you need to know before visiting Ethiopia')}
-        lede={copy(
-          'Whether you are planning the historic north, the Danakil Depression or a festival journey, this guide covers the essentials: seasons, visas, money, health, local customs and public holidays.',
-        )}
+        eyebrow={text('travelGuide.hero.eyebrow')}
+        title={text('travelGuide.hero.title')}
+        lede={text('travelGuide.hero.lede')}
         image={hero.src}
         imageAlt={hero.custom ? '' : copy(
           'The Addis Ababa skyline seen from the green hills of the city',
@@ -80,14 +80,12 @@ export default async function TravelGuidePage({
       <SectionNav items={sections.map(({ id, label }) => ({ id, label }))} />
       <GuideSections sections={sections} />
       <CtaBand
-        title={copy('Still have questions?')}
-        text={copy(
-          'Our team in Lalibela answers every enquiry within 24 hours, and once you book we send a full pre-departure briefing for your route.',
-        )}
-        primary={{ label: copy('Ask our team'), href: '/contact' }}
+        title={text('travelGuide.cta.title')}
+        text={text('travelGuide.cta.text')}
+        primary={{ label: text('travelGuide.cta.primaryLabel'), href: text('travelGuide.cta.primaryHref') }}
         secondary={{
-          label: copy('Pre-departure information'),
-          href: '/blog/essential-travel-information',
+          label: text('travelGuide.cta.secondaryLabel'),
+          href: text('travelGuide.cta.secondaryHref'),
         }}
         image={cta.src}
       />

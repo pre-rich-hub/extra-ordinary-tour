@@ -9,10 +9,13 @@ export function AboutHero({
   tourCount,
   destinationCount,
   image,
+  text,
 }: {
   tourCount: number
   destinationCount: number
   image: PageImage
+  /** Already translated, or the admin's own text. */
+  text: { eyebrow: string; title: string; titleAccent: string; lede: string }
 }) {
   const copy = useCopy()
   const stats = [
@@ -54,18 +57,14 @@ export function AboutHero({
         </nav>
 
         <p className="eyebrow mb-6 text-accent [animation:fade-up_1s_ease_0.1s_both]">
-          {copy('About Extraordinary Ethiopia Tours')}
+          {text.eyebrow}
         </p>
         <h1 className="max-w-[15ch] text-balance font-serif text-[2.9rem] font-medium leading-[0.98] text-background text-shadow-soft [animation:fade-up_1s_ease_0.2s_both] sm:text-7xl lg:text-[6.25rem]">
-          {copy('Discover Ethiopia.')}{' '}
-          <em className="italic text-accent">
-            {copy('Experience the Extraordinary.')}
-          </em>
+          {text.title}{' '}
+          <em className="italic text-accent">{text.titleAccent}</em>
         </h1>
         <p className="mt-8 max-w-[50ch] text-pretty leading-relaxed text-background/80 [animation:fade-up_1s_ease_0.35s_both] sm:text-lg">
-          {copy(
-            'A locally owned tour operator based in Lalibela, creating private and group journeys through Ethiopia’s remarkable history, diverse cultures and breathtaking landscapes. Discover the Land of Origins through meaningful experiences and the knowledge of those who call it home.',
-          )}
+          {text.lede}
         </p>
       </div>
 
