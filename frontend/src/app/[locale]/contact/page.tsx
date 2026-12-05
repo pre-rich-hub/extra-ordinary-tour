@@ -26,12 +26,11 @@ export async function generateMetadata({
   if (!isLocale(locale)) notFound()
   setRequestLocale(locale)
   const copy = await getCopy()
+  const text = createPageText((await getSiteSettings()).text, copy)
   return buildPageMetadata(
     {
-      title: copy('Contact Us: Plan Your Ethiopia Tour'),
-      description: copy(
-        'Contact Extraordinary Ethiopia Tours in Lalibela to plan your private or group tour of Ethiopia. Call or WhatsApp +251 912 039405 or email info@extraordinaryethiopiatours.com. We are available 24/7.',
-      ),
+      title: text('contact.seo.title'),
+      description: text('contact.seo.description'),
     },
     '/contact',
     locale,
@@ -78,10 +77,10 @@ export default async function ContactPage({
         )}
         crumbs={crumbs}
         meta={[
-          { label: copy('Reply Time'), value: copy('Within 24 hrs') },
-          { label: copy('Based In'), value: copy('Lalibela') },
-          { label: copy('Support'), value: '24/7' },
-          { label: copy('Tours'), value: copy('Private & Group') },
+          { label: text('contact.stats.replyLabel'), value: text('contact.stats.replyValue') },
+          { label: text('contact.stats.baseLabel'), value: text('contact.stats.baseValue') },
+          { label: text('contact.stats.supportLabel'), value: text('contact.stats.supportValue') },
+          { label: text('contact.stats.toursLabel'), value: text('contact.stats.toursValue') },
         ]}
       />
 

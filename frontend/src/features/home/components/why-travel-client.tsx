@@ -8,7 +8,6 @@ import { MapPin } from 'lucide-react'
 import { Reveal } from '@/components/ui/reveal'
 import { cn } from '@/lib/utils'
 import { reviewSummaries } from '@/features/reviews/data/testimonials'
-import { slogan } from '@/config/site'
 import type { whyUs as sourceRecords } from '@/features/about/data/company'
 
 // The three reasons this section features, shown together; the rest still
@@ -16,18 +15,35 @@ import type { whyUs as sourceRecords } from '@/features/about/data/company'
 const featured = ['local', 'tailored', 'explore'] as const
 
 // Rated platforms only; the strip has room for four figures.
-const stats = [
-  ...reviewSummaries
-    .filter((s) => s.rating !== null)
-    .map((s) => ({
-      label: s.platform,
-      value: `${s.rating?.toFixed(1)} / 5`,
-    })),
-  { label: 'Experience', value: '10+ years' },
-]
+const ratings = reviewSummaries
+  .filter((s) => s.rating !== null)
+  .map((s) => ({
+    label: s.platform,
+    value: `${s.rating?.toFixed(1)} / 5`,
+  }))
 
-export function WhyTravelClient({ whyUs }: { whyUs: typeof sourceRecords }) {
+/** Already translated, or the admin's own text. */
+export type WhyTravelText = {
+  eyebrow: string
+  title: string
+  experienceLabel: string
+  experienceValue: string
+  button: string
+  quote: string
+}
+
+export function WhyTravelClient({
+  whyUs,
+  text,
+}: {
+  whyUs: typeof sourceRecords
+  text: WhyTravelText
+}) {
   const copy = useCopy()
+  const stats = [
+    ...ratings.map((s) => ({ label: copy(s.label), value: copy(s.value) })),
+    { label: text.experienceLabel, value: text.experienceValue },
+  ]
 
   const reasons = featured.map((icon) => whyUs.find((r) => r.icon === icon)!)
   const lead = reasons[0]
@@ -65,13 +81,13 @@ export function WhyTravelClient({ whyUs }: { whyUs: typeof sourceRecords }) {
           <div className="w-full max-w-[36rem]">
             <Reveal>
               <p className="eyebrow mb-5 text-muted-foreground">
-                {copy('The Extraordinary Difference')}
+                {text.eyebrow}
               </p>
               <h2
                 id="why-us-title"
                 className="text-balance font-serif text-5xl font-light italic leading-[0.95] text-accent sm:text-6xl lg:text-7xl"
               >
-                {copy('Why travel with us')}
+                {text.title}
               </h2>
             </Reveal>
 
@@ -103,10 +119,10 @@ export function WhyTravelClient({ whyUs }: { whyUs: typeof sourceRecords }) {
                     )}
                   >
                     <dt className="text-[12px] text-muted-foreground">
-                      {copy(s.label)}
+                      {s.label}
                     </dt>
                     <dd className="mt-1 font-serif text-xl italic leading-tight text-foreground">
-                      {copy(s.value)}
+                      {s.value}
                     </dd>
                   </div>
                 ))}
@@ -117,10 +133,10 @@ export function WhyTravelClient({ whyUs }: { whyUs: typeof sourceRecords }) {
                   href="/contact"
                   className="inline-flex items-center justify-center self-start whitespace-nowrap border border-accent px-8 py-3.5 text-[11px] font-medium uppercase tracking-[0.2em] text-foreground transition-colors duration-300 hover:bg-accent hover:text-accent-foreground"
                 >
-                  {copy('Plan your journey')}
+                  {text.button}
                 </Link>
                 <p className="font-serif text-lg italic text-primary">
-                  {copy(slogan)}
+                  {text.quote}
                 </p>
               </div>
             </Reveal>

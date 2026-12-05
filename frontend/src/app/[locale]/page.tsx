@@ -10,6 +10,7 @@ import { storySlugs } from '@/features/home/data/signature-journeys'
 import { getToursData } from '@/features/tours/server/catalog'
 import { getDestinationsData } from '@/features/destinations/server/catalog'
 import { getGalleryData } from '@/features/home/server/gallery'
+import { createPageText, textGroup } from '@/features/site/page-text'
 import { getSiteSettings, pageImage } from '@/features/site/server/settings'
 import { Hero } from '@/features/home/components/hero'
 import { WhyTravel } from '@/features/home/components/why-travel'
@@ -38,6 +39,7 @@ export default async function Page({
     getGalleryData(),
     getSiteSettings(),
   ])
+  const text = createPageText(siteSettings.text, copy)
   const stories = storySlugs
     .map((slug) => tours.find((t) => t.slug === slug))
     .filter((t): t is Tour => Boolean(t))
@@ -48,15 +50,42 @@ export default async function Page({
       <Hero
         photo={pageImage(siteSettings, 'home.hero')}
         video={siteSettings.options.homeHeroVideo !== false}
+        text={textGroup(text, 'home.hero', ['title', 'titleAccent', 'subtitle', 'lede', 'button'])}
       />
-      <WhyTravel />
-      <SignatureDestinations destinations={destinations} />
-      <StoryCarousel tours={stories} />
-      <FeaturedTours tours={tours} />
-      <Experiences />
+      <WhyTravel
+        text={textGroup(text, 'home.why', [
+          'eyebrow',
+          'title',
+          'experienceLabel',
+          'experienceValue',
+          'button',
+          'quote',
+        ])}
+      />
+      <SignatureDestinations
+        destinations={destinations}
+        text={textGroup(text, 'home.destinations', ['eyebrow', 'title', 'text', 'button'])}
+      />
+      <StoryCarousel
+        tours={stories}
+        text={textGroup(text, 'home.journeys', ['eyebrow', 'title', 'titleAccent', 'text', 'link'])}
+      />
+      <FeaturedTours
+        tours={tours}
+        text={textGroup(text, 'home.tours', ['eyebrow', 'title', 'text', 'link'])}
+      />
+      <Experiences
+        text={textGroup(text, 'home.experiences', ['eyebrow', 'title', 'titleAccent', 'text', 'link'])}
+      />
       <Reviews />
       <Gallery slides={gallerySlides} />
-      <PlanJourney image={pageImage(siteSettings, 'home.planJourney').src} />
+      <PlanJourney
+        image={pageImage(siteSettings, 'home.planJourney').src}
+        text={{
+          ...textGroup(text, 'home.plan', ['eyebrow', 'title', 'text']),
+          points: [text('home.plan.point1'), text('home.plan.point2'), text('home.plan.point3')],
+        }}
+      />
     </>
   )
 }
@@ -69,16 +98,13 @@ export async function generateMetadata({
   const { locale } = await params
   if (!isLocale(locale)) notFound()
   const copy = await getCopy()
+  const text = createPageText((await getSiteSettings()).text, copy)
   return buildPageMetadata(
     {
       title: {
-        absolute: copy(
-          'Extraordinary Ethiopia Tours — Private Tours & Journeys Across Ethiopia',
-        ),
+        absolute: text('home.seo.title'),
       },
-      description: copy(
-        'Private and customized tours of Ethiopia: the historic north, Omo Valley, Danakil Depression, Simien trekking, festivals and Addis Ababa layovers. Locally run from Lalibela.',
-      ),
+      description: text('home.seo.description'),
       openGraph: { type: 'website' },
     },
     '/',

@@ -26,12 +26,11 @@ export async function generateMetadata({
   if (!isLocale(locale)) notFound()
   setRequestLocale(locale)
   const copy = await getCopy()
+  const text = createPageText((await getSiteSettings()).text, copy)
   return buildPageMetadata(
     {
-      title: copy('Ethiopia Travel Guides & Stories'),
-      description: copy(
-        'Ethiopia travel guides, destination articles and festival notes from Extraordinary Ethiopia Tours: when to go, what to pack and what to expect.',
-      ),
+      title: text('blog.seo.title'),
+      description: text('blog.seo.description'),
     },
     '/blog',
     locale,

@@ -29,12 +29,11 @@ export async function generateMetadata({
   if (!isLocale(locale)) notFound()
   setRequestLocale(locale)
   const copy = await getCopy()
+  const text = createPageText((await getSiteSettings()).text, copy)
   return buildPageMetadata(
     {
-      title: copy('About Us: A Local Ethiopia Tour Operator in Lalibela'),
-      description: copy(
-        'Extraordinary Ethiopia Tours is a locally based Ethiopia tour operator founded in Lalibela, offering private and group tours across the historic north, the Omo Valley, the Danakil, the Simien and Bale Mountains and beyond.',
-      ),
+      title: text('about.seo.title'),
+      description: text('about.seo.description'),
     },
     '/about',
     locale,
@@ -73,8 +72,6 @@ export default async function AboutPage({
         })}
       />
       <AboutHero
-        tourCount={tours.length}
-        destinationCount={destinations.length}
         image={hero}
         text={{
           eyebrow: text('about.hero.eyebrow'),
@@ -82,6 +79,12 @@ export default async function AboutPage({
           titleAccent: text('about.hero.titleAccent'),
           lede: text('about.hero.lede'),
         }}
+        stats={[
+          { value: text('about.stats.yearsValue'), label: text('about.stats.yearsLabel') },
+          { value: String(tours.length), label: text('about.stats.toursLabel') },
+          { value: String(destinations.length), label: text('about.stats.placesLabel') },
+          { value: text('about.stats.supportValue'), label: text('about.stats.supportLabel') },
+        ]}
       />
       <AboutIntroduction
         text={{

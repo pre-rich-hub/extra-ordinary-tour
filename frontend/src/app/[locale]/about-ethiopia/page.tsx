@@ -29,12 +29,11 @@ export async function generateMetadata({
   if (!isLocale(locale)) notFound()
   setRequestLocale(locale)
   const copy = await getCopy()
+  const text = createPageText((await getSiteSettings()).text, copy)
   return buildPageMetadata(
     {
-      title: copy('About Ethiopia: History, Culture, Geography and Traditions'),
-      description: copy(
-        'Discover Ethiopia, the Land of Origins: its 3,000-year history, landscapes from the Simien Mountains to the Danakil, more than 80 ethnic groups, ancient faiths, coffee culture and major travel destinations.',
-      ),
+      title: text('aboutEthiopia.seo.title'),
+      description: text('aboutEthiopia.seo.description'),
     },
     '/about-ethiopia',
     locale,

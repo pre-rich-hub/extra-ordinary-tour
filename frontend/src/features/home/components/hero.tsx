@@ -1,10 +1,17 @@
-import { useCopy } from '@/i18n/copy'
 import { HeroActions } from './hero-actions'
 import { HeroVideo } from './hero-video'
 import type { PageImage } from '@/features/site/defaults'
 
-export function Hero({ photo, video }: { photo: PageImage; video: boolean }) {
-  const copy = useCopy()
+export function Hero({
+  photo,
+  video,
+  text,
+}: {
+  photo: PageImage
+  video: boolean
+  /** Already translated, or the admin's own text. */
+  text: { title: string; titleAccent: string; subtitle: string; lede: string; button: string }
+}) {
 
   return (
     <section
@@ -20,25 +27,21 @@ export function Hero({ photo, video }: { photo: PageImage; video: boolean }) {
       <div className="shell flex flex-1 flex-col items-center pb-20 pt-32 text-center sm:pb-24 lg:pb-28">
         <div className="flex flex-1 flex-col items-center justify-center">
           <h1 className="max-w-[18ch] text-balance text-[2.6rem] font-medium leading-[1.02] tracking-[-0.01em] text-background text-shadow-soft [animation:rise_1s_ease_0.1s_both] sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
-            {copy('Discover Ethiopia.')}{' '}
-            <em className="italic text-accent">
-              {copy('Experience the Extraordinary.')}
-            </em>
+            {text.title}{' '}
+            <em className="italic text-accent">{text.titleAccent}</em>
           </h1>
 
           <h2 className="mt-6 text-balance text-lg font-medium tracking-[0.01em] text-background text-shadow-soft [animation:fade-up_1s_ease_0.2s_both] sm:mt-8 sm:text-2xl">
-            {copy('Private & Customized Tours in Ethiopia')}
+            {text.subtitle}
           </h2>
 
           <p className="mt-3 max-w-[56ch] text-pretty leading-relaxed text-background/90 [animation:fade-up_1s_ease_0.25s_both] sm:mt-4 sm:text-lg">
-            {copy(
-              'Discover Ethiopia your way, from the ancient rock-hewn churches of Lalibela to the dramatic landscapes of the Danakil Depression. Every journey is tailored to your interests, pace, and preferences.',
-            )}
+            {text.lede}
           </p>
         </div>
 
         <div className="mt-14 w-full sm:mt-16">
-          <HeroActions />
+          <HeroActions label={text.button} />
         </div>
       </div>
     </section>

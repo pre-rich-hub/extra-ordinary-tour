@@ -86,7 +86,10 @@ const hiddenSlot = 'left-[45%] top-[10%] h-[80%] w-[10%] opacity-0'
 
 const AUTOPLAY_MS = 2000
 
-export function Experiences() {
+/** Already translated, or the admin's own text. */
+export type ExperiencesText = { eyebrow: string; title: string; titleAccent: string; text: string; link: string }
+
+export function Experiences({ text }: { text: ExperiencesText }) {
   const copy = useCopy()
 
   const [active, setActive] = useState(0)
@@ -117,25 +120,23 @@ export function Experiences() {
     >
       <Reveal className="shell mb-12 text-center sm:mb-16">
         <p className="eyebrow mb-5 justify-center text-accent">
-          {copy('Signature Experiences')}
+          {text.eyebrow}
         </p>
         <h2
           id="experiences-title"
           className="text-balance text-4xl leading-[1.05] text-foreground sm:text-5xl lg:text-6xl"
         >
-          {copy('Moments ')}
-          <em className="italic">{copy('that stay with you')}</em>
+          {text.title}{' '}
+          <em className="italic">{text.titleAccent}</em>
         </h2>
         <p className="mx-auto mt-6 max-w-[56ch] text-pretty leading-relaxed text-muted-foreground sm:text-lg">
-          {copy(
-            'From meaningful cultural encounters and ancient history to wildlife, mountain trekking and outdoor adventures, discover the experiences that make Ethiopia extraordinary. Combine your interests into a personalized journey, designed around the way you want to travel.',
-          )}
+          {text.text}
         </p>
         <Link
           href="/tours"
           className="mt-7 inline-block border-b border-foreground/70 pb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground transition-colors duration-300 hover:border-accent hover:text-accent sm:text-xs"
         >
-          {copy('Explore Travel Styles')}
+          {text.link}
         </Link>
       </Reveal>
 

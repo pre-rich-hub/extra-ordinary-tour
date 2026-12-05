@@ -6,24 +6,17 @@ import type { PageImage } from '@/features/site/defaults'
 
 
 export function AboutHero({
-  tourCount,
-  destinationCount,
   image,
   text,
+  stats,
 }: {
-  tourCount: number
-  destinationCount: number
   image: PageImage
+  /** Figures along the bottom, already translated. */
+  stats: { value: string; label: string }[]
   /** Already translated, or the admin's own text. */
   text: { eyebrow: string; title: string; titleAccent: string; lede: string }
 }) {
   const copy = useCopy()
-  const stats = [
-    { value: '10+', label: 'Years guiding in Ethiopia' },
-    { value: String(tourCount), label: 'Tours & journeys' },
-    { value: String(destinationCount), label: 'Places, peoples & festivals' },
-    { value: '24/7', label: 'Support on every trip' },
-  ]
 
   return (
     <section className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-charcoal">
@@ -76,12 +69,12 @@ export function AboutHero({
               key={s.label}
               className={`pt-6 sm:pt-8 ${i % 2 === 1 ? 'pl-6 sm:pl-10' : ''} ${i > 0 ? 'lg:border-l lg:border-background/20 lg:pl-10' : ''} ${i > 1 ? 'mt-6 lg:mt-0' : ''}`}
             >
-              <dt className="sr-only">{copy(s.label)}</dt>
+              <dt className="sr-only">{s.label}</dt>
               <dd className="font-serif text-4xl leading-none text-background sm:text-5xl lg:text-6xl">
-                {copy(s.value)}
+                {s.value}
               </dd>
               <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-background/60 sm:text-[11px]">
-                {copy(s.label)}
+                {s.label}
               </p>
             </div>
           ))}

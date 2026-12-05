@@ -25,12 +25,11 @@ export async function generateMetadata({
   if (!isLocale(locale)) notFound()
   setRequestLocale(locale)
   const copy = await getCopy()
+  const text = createPageText((await getSiteSettings()).text, copy)
   return buildPageMetadata(
     {
-      title: copy('Ethiopia Tour Packages & Private Journeys'),
-      description: copy(
-        'Ethiopia tour packages from Extraordinary Ethiopia Tours: historical and heritage tours, the Omo Valley, Danakil Depression, Simien and Bale trekking, wildlife safaris, birding, coffee, festivals and Addis Ababa day trips.',
-      ),
+      title: text('tours.seo.title'),
+      description: text('tours.seo.description'),
     },
     '/tours',
     locale,
@@ -78,9 +77,9 @@ export default async function ToursPage({
         crumbs={crumbs}
         meta={[
           { label: copy('Journeys'), value: String(tours.length) },
-          { label: copy('Length'), value: copy('1 to 25 Days') },
-          { label: copy('Group Size'), value: copy('Solo to Groups') },
-          { label: copy('Guiding'), value: copy('Private & Group') },
+          { label: text('tours.stats.lengthLabel'), value: text('tours.stats.lengthValue') },
+          { label: text('tours.stats.groupSizeLabel'), value: text('tours.stats.groupSizeValue') },
+          { label: text('tours.stats.guidingLabel'), value: text('tours.stats.guidingValue') },
         ]}
       />
 

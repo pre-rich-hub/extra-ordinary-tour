@@ -31,7 +31,9 @@ export type TourIndexItem = Pick<
 
 // Featured tours as filterable, information-rich cards: trip type, length,
 // group size, a short description and price at a glance.
-export function TourIndex({ tours }: { tours: TourIndexItem[] }) {
+export type TourIndexText = { eyebrow: string; title: string; text: string; link: string }
+
+export function TourIndex({ tours, text }: { tours: TourIndexItem[]; text: TourIndexText }) {
   const copy = useCopy()
 
   const [filter, setFilter] = useState(ALL)
@@ -55,23 +57,21 @@ export function TourIndex({ tours }: { tours: TourIndexItem[] }) {
       <Reveal className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16">
         <div>
           <p className="eyebrow mb-5 text-muted-foreground">
-            {copy('Featured Tours')}
+            {text.eyebrow}
           </p>
           <h2
             id="tours-title"
             className="text-balance font-serif text-5xl font-light italic leading-[0.98] text-accent sm:text-6xl lg:text-[4.25rem]"
           >
-            {copy('Popular tours, shaped around you')}
+            {text.title}
           </h2>
         </div>
         <div className="lg:pb-2">
           <p className="max-w-[44ch] text-pretty leading-relaxed text-muted-foreground sm:text-lg">
-            {copy(
-              'These tours are starting points, not fixed packages. Every journey can be tailored to your pace, interests and the experiences you want to discover along the way.',
-            )}
+            {text.text}
           </p>
           <TextLink href="/tours" className="mt-5">
-            {copy('View all tours')}
+            {text.link}
           </TextLink>
         </div>
       </Reveal>

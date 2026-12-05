@@ -61,9 +61,158 @@ function banner(
   return { title: 'Bottom banner', hint: 'The banner with a photo just above the footer.', fields }
 }
 
+function seo(page: string, text: { title: string; description: string }): TextGroup {
+  return {
+    title: 'Search engines',
+    hint: 'The title and summary Google and other search engines show for this page. Keep the title under 60 characters and the summary under 160.',
+    fields: [
+      { key: `${page}.seo.title`, label: 'Page title', default: text.title },
+      { key: `${page}.seo.description`, label: 'Summary', default: text.description, long: true },
+    ],
+  }
+}
+
+/** The small figures in a page header, such as “UNESCO Sites · 12”. */
+function stats(page: string, hint: string, items: [name: string, label: string, value: string][]): TextGroup {
+  return {
+    title: 'Header figures',
+    hint,
+    fields: items.flatMap(([name, label, value], i) => [
+      { key: `${page}.stats.${name}Label`, label: `Figure ${i + 1} label`, default: label },
+      { key: `${page}.stats.${name}Value`, label: `Figure ${i + 1} value`, default: value },
+    ]),
+  }
+}
+
 const slogan = 'Discover Ethiopia. Experience the Extraordinary.'
 
+const homePage: TextPage = {
+  page: 'Home',
+  path: '/',
+  groups: [
+    {
+      title: 'Header',
+      hint: 'The full-screen video or photo at the top of the homepage.',
+      fields: [
+        { key: 'home.hero.title', label: 'Title (first part)', default: 'Discover Ethiopia.' },
+        { key: 'home.hero.titleAccent', label: 'Title (gold italic part)', default: 'Experience the Extraordinary.' },
+        { key: 'home.hero.subtitle', label: 'Subtitle', default: 'Private & Customized Tours in Ethiopia' },
+        {
+          key: 'home.hero.lede',
+          label: 'Introduction',
+          long: true,
+          default:
+            'Discover Ethiopia your way, from the ancient rock-hewn churches of Lalibela to the dramatic landscapes of the Danakil Depression. Every journey is tailored to your interests, pace, and preferences.',
+        },
+        { key: 'home.hero.button', label: 'Button text', default: 'Plan My Journey' },
+      ],
+    },
+    {
+      title: 'Why travel with us',
+      hint: 'The section with the photo and the reasons to travel with you.',
+      fields: [
+        { key: 'home.why.eyebrow', label: 'Small heading', default: 'The Extraordinary Difference' },
+        { key: 'home.why.title', label: 'Title', default: 'Why travel with us' },
+        { key: 'home.why.experienceLabel', label: 'Experience figure label', default: 'Experience' },
+        { key: 'home.why.experienceValue', label: 'Experience figure value', default: '10+ years' },
+        { key: 'home.why.button', label: 'Button text', default: 'Plan your journey' },
+        { key: 'home.why.quote', label: 'Line beside the button', default: slogan },
+      ],
+    },
+    {
+      title: 'Signature destinations',
+      hint: 'The grid of six destinations.',
+      fields: [
+        { key: 'home.destinations.eyebrow', label: 'Small heading', default: 'Signature Destinations' },
+        { key: 'home.destinations.title', label: 'Title', default: 'Top destinations loved by travellers' },
+        {
+          key: 'home.destinations.text',
+          label: 'Text',
+          long: true,
+          default:
+            "From rock-hewn churches and walled cities to volcanic lowlands and Afro-alpine plateaus, each region reveals a different chapter of Ethiopia's story.",
+        },
+        { key: 'home.destinations.button', label: 'Button text', default: 'Explore All Destinations' },
+      ],
+    },
+    {
+      title: 'Signature journeys',
+      hint: 'The mosaic of six tours.',
+      fields: [
+        { key: 'home.journeys.eyebrow', label: 'Small heading', default: 'Signature Journeys' },
+        { key: 'home.journeys.title', label: 'Title (first part)', default: 'Six ways to ' },
+        { key: 'home.journeys.titleAccent', label: 'Title (gold italic part)', default: 'experience Ethiopia' },
+        {
+          key: 'home.journeys.text',
+          label: 'Text',
+          long: true,
+          default:
+            "From history and culture to mountain trekking, wildlife, festivals and coffee, discover Ethiopia through experiences that reflect the country's remarkable diversity. Our locally based team brings first-hand knowledge and personal attention to every journey.",
+        },
+        { key: 'home.journeys.link', label: 'Link text', default: 'Explore every journey' },
+      ],
+    },
+    {
+      title: 'Featured tours',
+      hint: 'The list of tours with style filters.',
+      fields: [
+        { key: 'home.tours.eyebrow', label: 'Small heading', default: 'Featured Tours' },
+        { key: 'home.tours.title', label: 'Title', default: 'Popular tours, shaped around you' },
+        {
+          key: 'home.tours.text',
+          label: 'Text',
+          long: true,
+          default:
+            'These tours are starting points, not fixed packages. Every journey can be tailored to your pace, interests and the experiences you want to discover along the way.',
+        },
+        { key: 'home.tours.link', label: 'Link text', default: 'View all tours' },
+      ],
+    },
+    {
+      title: 'Signature experiences',
+      hint: 'The heading above the sliding experience photos.',
+      fields: [
+        { key: 'home.experiences.eyebrow', label: 'Small heading', default: 'Signature Experiences' },
+        { key: 'home.experiences.title', label: 'Title (first part)', default: 'Moments ' },
+        { key: 'home.experiences.titleAccent', label: 'Title (italic part)', default: 'that stay with you' },
+        {
+          key: 'home.experiences.text',
+          label: 'Text',
+          long: true,
+          default:
+            'From meaningful cultural encounters and ancient history to wildlife, mountain trekking and outdoor adventures, discover the experiences that make Ethiopia extraordinary. Combine your interests into a personalized journey, designed around the way you want to travel.',
+        },
+        { key: 'home.experiences.link', label: 'Link text', default: 'Explore Travel Styles' },
+      ],
+    },
+    {
+      title: 'Plan your journey',
+      hint: 'The green section with the enquiry form at the bottom of the homepage.',
+      fields: [
+        { key: 'home.plan.eyebrow', label: 'Small heading', default: 'Plan your journey' },
+        { key: 'home.plan.title', label: 'Title', default: 'Your Ethiopia, designed around you' },
+        {
+          key: 'home.plan.text',
+          label: 'Text',
+          long: true,
+          default:
+            'Every great journey starts with a conversation. Share your dates, interests and budget, and our team in Lalibela will reply within 24 hours with an itinerary made only for you. From the rock-hewn churches to the Simien peaks and the Danakil, every day is shaped around what matters to you.',
+        },
+        { key: 'home.plan.point1', label: 'Tick 1', default: 'A locally based team with licensed local guides' },
+        { key: 'home.plan.point2', label: 'Tick 2', default: 'Private, group and solo journeys, all tailor-made' },
+        { key: 'home.plan.point3', label: 'Tick 3', default: 'Here for you 24/7, before and during your trip' },
+      ],
+    },
+    seo('home', {
+      title: 'Extraordinary Ethiopia Tours — Private Tours & Journeys Across Ethiopia',
+      description:
+        'Private and customized tours of Ethiopia: the historic north, Omo Valley, Danakil Depression, Simien trekking, festivals and Addis Ababa layovers. Locally run from Lalibela.',
+    }),
+  ],
+}
+
 export const textPages: TextPage[] = [
+  homePage,
   {
     page: 'About Us',
     path: '/about',
@@ -86,6 +235,18 @@ export const textPages: TextPage[] = [
             default:
               'A locally owned tour operator based in Lalibela, creating private and group journeys through Ethiopia’s remarkable history, diverse cultures and breathtaking landscapes. Discover the Land of Origins through meaningful experiences and the knowledge of those who call it home.',
           },
+        ],
+      },
+      {
+        title: 'Header figures',
+        hint: 'The four figures along the bottom of the header. The tour and place counts update by themselves.',
+        fields: [
+          { key: 'about.stats.yearsValue', label: 'Figure 1 value', default: '10+' },
+          { key: 'about.stats.yearsLabel', label: 'Figure 1 label', default: 'Years guiding in Ethiopia' },
+          { key: 'about.stats.toursLabel', label: 'Figure 2 label (number of tours)', default: 'Tours & journeys' },
+          { key: 'about.stats.placesLabel', label: 'Figure 3 label (number of destinations)', default: 'Places, peoples & festivals' },
+          { key: 'about.stats.supportValue', label: 'Figure 4 value', default: '24/7' },
+          { key: 'about.stats.supportLabel', label: 'Figure 4 label', default: 'Support on every trip' },
         ],
       },
       {
@@ -155,6 +316,11 @@ export const textPages: TextPage[] = [
         primary: { label: 'Plan your journey', href: '/contact' },
         secondary: { label: 'Browse tours', href: '/tours' },
       }),
+      seo('about', {
+        title: "About Us: A Local Ethiopia Tour Operator in Lalibela",
+        description:
+          "Extraordinary Ethiopia Tours is a locally based Ethiopia tour operator founded in Lalibela, offering private and group tours across the historic north, the Omo Valley, the Danakil, the Simien and Bale Mountains and beyond.",
+      }),
     ],
   },
   {
@@ -166,10 +332,20 @@ export const textPages: TextPage[] = [
         title: 'Every way to experience Ethiopia',
         lede: 'From day trips out of Addis Ababa to three-week expeditions, choose a package as it stands or let us adapt it to your dates, interests and budget.',
       }),
+      stats('tours', 'The figures under the introduction. The number of journeys updates by itself.', [
+        ['length', 'Length', '1 to 25 Days'],
+        ['groupSize', 'Group Size', 'Solo to Groups'],
+        ['guiding', 'Guiding', 'Private & Group'],
+      ]),
       banner('tours', {
         title: 'Or create your own journey',
         text: 'Many of our guests combine several tours to experience more of Ethiopia in one trip. Tell us what interests you and our team will design a personalized itinerary around your travel dates, pace and preferences.',
         secondary: { label: 'See Destinations', href: '/destinations' },
+      }),
+      seo('tours', {
+        title: "Ethiopia Tour Packages & Private Journeys",
+        description:
+          "Ethiopia tour packages from Extraordinary Ethiopia Tours: historical and heritage tours, the Omo Valley, Danakil Depression, Simien and Bale trekking, wildlife safaris, birding, coffee, festivals and Addis Ababa day trips.",
       }),
     ],
   },
@@ -182,10 +358,20 @@ export const textPages: TextPage[] = [
         title: 'Discover the Land of Origins',
         lede: 'From ancient rock-hewn churches and royal castles to Afro-alpine plateaus, volcanic landscapes, the rich cultural traditions of the Omo Valley and festivals rooted in centuries of history, Ethiopia offers extraordinary discoveries at every turn.',
       }),
+      stats('destinations', 'The figures under the introduction. The number of destinations updates by itself.', [
+        ['unesco', 'UNESCO Sites', '12'],
+        ['altitude', 'Altitude Range', '-116 to 4,550 m'],
+        ['months', 'Best Months', 'Sep to Jul'],
+      ]),
       banner('destinations', {
         title: 'Not sure where to begin?',
         text: 'Send us a sentence about the trip you have in mind (the season, the pace, what draws you to Ethiopia) and our team will come back with two or three routes worth considering.',
         secondary: { label: 'Browse Tours', href: '/tours' },
+      }),
+      seo('destinations', {
+        title: "Ethiopia Destinations: Lalibela, Simien, Danakil & Omo Valley",
+        description:
+          "Ethiopia destinations: Lalibela, Gondar, Axum, the Simien and Bale Mountains, the Danakil Depression, Harar, the Omo Valley and its peoples, Addis Ababa and the country’s great festivals.",
       }),
     ],
   },
@@ -198,11 +384,19 @@ export const textPages: TextPage[] = [
         title: 'Six hours in Addis is more than a stopover',
         lede: "With Ethiopian Airlines connecting travellers across Africa and beyond, a long layover in Addis Ababa can become an opportunity to discover Ethiopia's capital. Enjoy a private city tour with airport pickup and drop-off, explore local landmarks, experience Ethiopian coffee culture and return to the airport with sufficient time for your onward flight.",
       }),
+      stats('layover', 'The last figure under the introduction. The others come from the layover packages.', [
+        ['airport', 'Airport', 'Bole (ADD)'],
+      ]),
       banner('layover', {
         title: 'Long stopover? Discover Lalibela.',
         text: "With two nights in Ethiopia, you may have time to fly to Lalibela, explore its remarkable rock-hewn churches and experience the town's unique atmosphere before returning to Addis Ababa for your onward flight. We will help coordinate flights, accommodation and sightseeing around your schedule, subject to flight availability.",
         primary: { label: 'Plan a Stopover', href: '/contact' },
         secondary: { label: 'See Tours', href: '/tours' },
+      }),
+      seo('layover', {
+        title: "Addis Ababa Layover Tours",
+        description:
+          "Private 6, 12, 24 and 48-hour layover tours from Bole International. Met at the gate, visa on arrival, back at check-in with time to spare.",
       }),
     ],
   },
@@ -221,6 +415,11 @@ export const textPages: TextPage[] = [
         primary: { label: 'Ask our team', href: '/contact' },
         secondary: { label: 'Pre-departure information', href: '/blog/essential-travel-information' },
       }),
+      seo('travelGuide', {
+        title: "Ethiopia Travel Guide: Visas, Climate, Money and Tips",
+        description:
+          "Plan your trip to Ethiopia: when to go, what to pack, visas and the e-Visa, getting around, money, health, local etiquette, food and the public holiday calendar.",
+      }),
     ],
   },
   {
@@ -238,6 +437,11 @@ export const textPages: TextPage[] = [
         primary: { label: 'Plan your journey', href: '/contact' },
         secondary: { label: 'Read the travel guide', href: '/travel-guide' },
       }),
+      seo('aboutEthiopia', {
+        title: "About Ethiopia: History, Culture, Geography and Traditions",
+        description:
+          "Discover Ethiopia, the Land of Origins: its 3,000-year history, landscapes from the Simien Mountains to the Danakil, more than 80 ethnic groups, ancient faiths, coffee culture and major travel destinations.",
+      }),
     ],
   },
   {
@@ -254,6 +458,11 @@ export const textPages: TextPage[] = [
         text: 'Most of these articles started as an answer to a guest question. Ask us yours and it may well become the next one.',
         secondary: { label: 'Browse Tours', href: '/tours' },
       }),
+      seo('blog', {
+        title: "Ethiopia Travel Guides & Stories",
+        description:
+          "Ethiopia travel guides, destination articles and festival notes from Extraordinary Ethiopia Tours: when to go, what to pack and what to expect.",
+      }),
     ],
   },
   {
@@ -264,6 +473,17 @@ export const textPages: TextPage[] = [
         eyebrow: 'Contact Us',
         title: 'Let’s begin your extraordinary journey',
         lede: 'Questions, or ready to plan your Ethiopian adventure? Write to our team in Lalibela and we will reply personally, usually the same day.',
+      }),
+      stats('contact', 'The four figures under the introduction.', [
+        ['reply', 'Reply Time', 'Within 24 hrs'],
+        ['base', 'Based In', 'Lalibela'],
+        ['support', 'Support', '24/7'],
+        ['tours', 'Tours', 'Private & Group'],
+      ]),
+      seo('contact', {
+        title: "Contact Us: Plan Your Ethiopia Tour",
+        description:
+          "Contact Extraordinary Ethiopia Tours in Lalibela to plan your private or group tour of Ethiopia. Call or WhatsApp +251 912 039405 or email info@extraordinaryethiopiatours.com. We are available 24/7.",
       }),
     ],
   },
@@ -290,4 +510,13 @@ export function createPageText(saved: PageTextSettings, copy: Translate) {
     if (custom) return custom
     return field.link ? field.default : copy(field.default)
   }
+}
+
+/** Several fields under one prefix, e.g. textGroup(text, 'home.hero', ['title', 'lede']). */
+export function textGroup<const N extends string>(
+  text: (key: string) => string,
+  prefix: string,
+  names: readonly N[],
+): Record<N, string> {
+  return Object.fromEntries(names.map((name) => [name, text(`${prefix}.${name}`)])) as Record<N, string>
 }

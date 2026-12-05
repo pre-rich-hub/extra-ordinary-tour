@@ -24,12 +24,11 @@ export async function generateMetadata({
   if (!isLocale(locale)) notFound()
   setRequestLocale(locale)
   const copy = await getCopy()
+  const text = createPageText((await getSiteSettings()).text, copy)
   return buildPageMetadata(
     {
-      title: copy('Ethiopia Travel Guide: Visas, Climate, Money and Tips'),
-      description: copy(
-        'Plan your trip to Ethiopia: when to go, what to pack, visas and the e-Visa, getting around, money, health, local etiquette, food and the public holiday calendar.',
-      ),
+      title: text('travelGuide.seo.title'),
+      description: text('travelGuide.seo.description'),
     },
     '/travel-guide',
     locale,

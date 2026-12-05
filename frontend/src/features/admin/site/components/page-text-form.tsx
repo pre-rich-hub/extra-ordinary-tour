@@ -17,7 +17,7 @@ const keys = Object.keys(textFields)
 
 /** Current value of every field: the admin's change, else the original. */
 function effective(text: PageTextSettings): Record<string, string> {
-  return Object.fromEntries(keys.map((key) => [key, text[key] ?? textFields[key].default]))
+  return Object.fromEntries(keys.map((key) => [key, text[key] ?? textFields[key].default.trim()]))
 }
 
 /** Only values that differ from the original are stored, so the rest stay translated. */
@@ -25,7 +25,7 @@ function changesOnly(values: Record<string, string>): PageTextSettings {
   const changes: PageTextSettings = {}
   for (const key of keys) {
     const value = values[key].trim()
-    if (value && value !== textFields[key].default) changes[key] = value
+    if (value && value !== textFields[key].default.trim()) changes[key] = value
   }
   return changes
 }
@@ -126,7 +126,7 @@ export function PageTextForm({
           <div className="space-y-4">
             {group.fields.map((field) => {
               const value = values[field.key]
-              const changed = value.trim() !== field.default
+              const changed = value.trim() !== field.default.trim()
               const id = `text-${field.key}`
               const set = (next: string) => setValues((prev) => ({ ...prev, [field.key]: next }))
               return (
@@ -143,7 +143,7 @@ export function PageTextForm({
                     {changed && (
                       <button
                         type="button"
-                        onClick={() => set(field.default)}
+                        onClick={() => set(field.default.trim())}
                         className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-accent"
                       >
                         <RotateCcw size={11} /> Restore original

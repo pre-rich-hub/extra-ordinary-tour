@@ -22,7 +22,14 @@ const placement = [
   'lg:col-span-4',
 ]
 
-export function StoryCarousel({ tours: providedTours }: { tours?: Tour[] }) {
+export function StoryCarousel({
+  tours: providedTours,
+  text,
+}: {
+  tours?: Tour[]
+  /** Already translated, or the admin's own text. */
+  text: { eyebrow: string; title: string; titleAccent: string; text: string; link: string }
+}) {
   const copy = useCopy()
 
   const staticTours = getTours(useLocale() as AppLocale)
@@ -38,19 +45,17 @@ export function StoryCarousel({ tours: providedTours }: { tours?: Tour[] }) {
     >
       <Reveal className="shell mb-12 text-center sm:mb-16">
         <p className="eyebrow mb-5 justify-center text-accent">
-          {copy('Signature Journeys')}
+          {text.eyebrow}
         </p>
         <h2
           id="stories-title"
           className="text-balance font-serif text-4xl leading-[1.05] text-foreground sm:text-5xl lg:text-6xl"
         >
-          {copy('Six ways to ')}
-          <em className="italic text-accent">{copy('experience Ethiopia')}</em>
+          {text.title}{' '}
+          <em className="italic text-accent">{text.titleAccent}</em>
         </h2>
         <p className="mx-auto mt-6 max-w-[52ch] text-pretty leading-relaxed text-muted-foreground sm:text-lg">
-          {copy(
-            "From history and culture to mountain trekking, wildlife, festivals and coffee, discover Ethiopia through experiences that reflect the country's remarkable diversity. Our locally based team brings first-hand knowledge and personal attention to every journey.",
-          )}
+          {text.text}
         </p>
       </Reveal>
 
@@ -76,7 +81,7 @@ export function StoryCarousel({ tours: providedTours }: { tours?: Tour[] }) {
         </ul>
 
         <div className="mt-10 flex justify-center sm:mt-12">
-          <TextLink href="/tours">{copy('Explore every journey')}</TextLink>
+          <TextLink href="/tours">{text.link}</TextLink>
         </div>
       </div>
     </section>

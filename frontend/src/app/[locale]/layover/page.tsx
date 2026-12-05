@@ -25,12 +25,11 @@ export async function generateMetadata({
   if (!isLocale(locale)) notFound()
   setRequestLocale(locale)
   const copy = await getCopy()
+  const text = createPageText((await getSiteSettings()).text, copy)
   return buildPageMetadata(
     {
-      title: copy('Addis Ababa Layover Tours'),
-      description: copy(
-        'Private 6, 12, 24 and 48-hour layover tours from Bole International. Met at the gate, visa on arrival, back at check-in with time to spare.',
-      ),
+      title: text('layover.seo.title'),
+      description: text('layover.seo.description'),
     },
     '/layover',
     locale,
@@ -92,7 +91,7 @@ export default async function LayoverPage({
             label: hasPrice(from) ? copy('Starting from') : copy('Price'),
             value: hasPrice(from) ? priceShort(from) : from,
           },
-          { label: copy('Airport'), value: copy('Bole (ADD)') },
+          { label: text('layover.stats.airportLabel'), value: text('layover.stats.airportValue') },
         ]}
       />
 

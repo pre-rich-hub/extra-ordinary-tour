@@ -22,14 +22,11 @@ export async function generateMetadata({
   if (!isLocale(locale)) notFound()
   setRequestLocale(locale)
   const copy = await getCopy()
+  const text = createPageText((await getSiteSettings()).text, copy)
   return buildPageMetadata(
     {
-      title: copy(
-        'Ethiopia Destinations: Lalibela, Simien, Danakil & Omo Valley',
-      ),
-      description: copy(
-        'Ethiopia destinations: Lalibela, Gondar, Axum, the Simien and Bale Mountains, the Danakil Depression, Harar, the Omo Valley and its peoples, Addis Ababa and the country’s great festivals.',
-      ),
+      title: text('destinations.seo.title'),
+      description: text('destinations.seo.description'),
     },
     '/destinations',
     locale,
@@ -79,9 +76,9 @@ export default async function DestinationsPage({
         crumbs={crumbs}
         meta={[
           { label: copy('Destinations'), value: String(destinations.length) },
-          { label: copy('UNESCO Sites'), value: '12' },
-          { label: copy('Altitude Range'), value: copy('-116 to 4,550 m') },
-          { label: copy('Best Months'), value: copy('Sep to Jul') },
+          { label: text('destinations.stats.unescoLabel'), value: text('destinations.stats.unescoValue') },
+          { label: text('destinations.stats.altitudeLabel'), value: text('destinations.stats.altitudeValue') },
+          { label: text('destinations.stats.monthsLabel'), value: text('destinations.stats.monthsValue') },
         ]}
       />
 

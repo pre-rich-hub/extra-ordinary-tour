@@ -1,12 +1,17 @@
-import { useCopy } from '@/i18n/copy'
 import { useLocale } from 'next-intl'
 import type { AppLocale } from '@/i18n/routing'
-import { TourIndex, type TourIndexItem } from './tour-index'
+import { TourIndex, type TourIndexItem, type TourIndexText } from './tour-index'
 import { getTours } from '@/features/tours/data/localized'
 import type { Tour } from '@/features/tours/types'
 
-export function FeaturedTours({ tours: providedTours }: { tours?: Tour[] }) {
-  const copy = useCopy()
+export function FeaturedTours({
+  tours: providedTours,
+  text,
+}: {
+  tours?: Tour[]
+  /** Already translated, or the admin's own text. */
+  text: TourIndexText
+}) {
 
   const staticTours = getTours(useLocale() as AppLocale)
   const tours = providedTours ?? staticTours
@@ -32,7 +37,7 @@ export function FeaturedTours({ tours: providedTours }: { tours?: Tour[] }) {
       aria-labelledby="tours-title"
       className="bg-linen/60 py-20 sm:py-24 lg:py-32"
     >
-      <TourIndex tours={featured} />
+      <TourIndex tours={featured} text={text} />
     </section>
   )
 }
