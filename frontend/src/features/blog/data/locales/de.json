@@ -169,183 +169,371 @@
     "title": "Wichtige Reiseinformationen für Ihre Reise nach Äthiopien",
     "category": "Praktisches",
     "date": "11. August 2026",
-    "readTime": "7 Min. Lesezeit",
+    "readTime": "11 Min. Lesezeit",
     "authorRole": "Gründer & Reisespezialist",
     "excerpt": "Reisepass, Gepäck, Gesundheit, Höhe, Fotografieren, Geld und Trinkgeld: unser Leitfaden vor der Abreise für alle Gäste.",
     "body": [
-      "Liebe Reisende, vielen Dank, dass Sie sich für Extraordinary Ethiopia Tours entschieden haben.",
-      "Wir freuen uns sehr, Sie in Äthiopien willkommen zu heißen. Dieser Leitfaden soll Ihnen helfen, eine sichere, angenehme und unvergessliche Reise zu genießen. Bitte nehmen Sie sich vor Ihrer Abreise ein paar Minuten Zeit, um die folgenden Informationen zu lesen.",
+      "Liebe Reisende, vielen Dank, dass Sie sich für Extraordinary Ethiopia Tours entschieden haben!",
+      "Wir freuen uns sehr, Sie in Äthiopien, dem Land der Ursprünge, willkommen zu heißen. Dieser Leitfaden wurde sorgfältig zusammengestellt, um Ihnen bei der Planung Ihrer Reise zu helfen, damit Sie ein angenehmes, bereicherndes und unvergessliches Erlebnis genießen können.",
+      "Äthiopien ist ein Land außergewöhnlicher Gegensätze: von alten Hochkulturen und Felsenkirchen bis zu eindrucksvollen Bergen, faszinierenden Kulturen, vielfältiger Tierwelt und spektakulären Landschaften.",
+      "Bitte nehmen Sie sich vor Ihrer Abreise ein paar Minuten Zeit, um die folgenden Informationen zu lesen.",
       {
         "heading": "Vor Ihrer Reise"
       },
-      "Bitte stellen Sie vor der Reise sicher, dass:",
+      "Bitte stellen Sie vor Ihrer Reise nach Äthiopien sicher, dass:",
       {
         "list": [
-          "Ihr Reisepass nach dem Ankunftsdatum noch mindestens sechs Monate gültig ist.",
-          "Sie bei Bedarf ein äthiopisches Visum erhalten haben.",
-          "Sie eine umfassende Reiseversicherung abgeschlossen haben, die medizinische Kosten, Notfallevakuierung, Reiseabbruch und persönliches Gepäck abdeckt.",
-          "Sie uns über besondere Ernährungswünsche, Allergien, gesundheitliche Beschwerden oder Mobilitätsbedürfnisse informiert haben."
+          "Ihr Reisepass noch mindestens sechs Monate über das geplante Ankunftsdatum hinaus gültig ist.",
+          "Sie gegebenenfalls ein passendes äthiopisches Visum erhalten haben.",
+          "Sie eine umfassende Reiseversicherung abgeschlossen haben, die Behandlungskosten, medizinische Notfallevakuierung, Reiserücktritt, Reiseabbruch und persönliches Gepäck abdeckt.",
+          "Sie die aktuellen Reisehinweise des Außenministeriums Ihres Landes geprüft haben.",
+          "Sie uns über besondere Ernährungswünsche, Lebensmittelallergien, gesundheitliche Einschränkungen oder Mobilitätsbedürfnisse informiert haben.",
+          "Sie unserem Team Ihre internationalen Flugdaten mitgeteilt haben.",
+          "Sie Kopien Ihrer wichtigen Reisedokumente sicher aufbewahren, sowohl digital als auch ausgedruckt."
         ]
       },
+      {
+        "heading": "Äthiopisches Visum und Einreisebestimmungen"
+      },
+      "Die meisten internationalen Besucher benötigen für die Einreise nach Äthiopien ein Visum.",
+      "Wir empfehlen, das Visum vor der Abreise über das offizielle äthiopische e-Visa-Portal zu beantragen.",
+      "Offizielle Website: https://www.evisa.gov.et/",
+      "Bitte beachten Sie:",
+      {
+        "list": [
+          "Prüfen Sie, ob Ihr Visum für Ihr geplantes Ankunftsdatum gültig ist.",
+          "Stellen Sie sicher, dass die Angaben in Ihrem Visum mit Ihrem Reisepass übereinstimmen.",
+          "Prüfen Sie die zulässige Aufenthaltsdauer.",
+          "Bewahren Sie eine ausgedruckte oder digitale Kopie Ihres genehmigten Visums auf.",
+          "Eine Zahlungsbestätigung für den Antrag allein ist kein Nachweis für ein genehmigtes Visum."
+        ]
+      },
+      "Visumpflicht und Voraussetzungen können je nach Staatsangehörigkeit und Reisezweck unterschiedlich sein. Bitte prüfen Sie vor der Abreise die aktuellen Einreisebestimmungen.",
+      {
+        "heading": "Gelbfieber-Impfbescheinigung"
+      },
+      "Äthiopien verlangt von Reisenden ab neun Monaten, die aus Ländern mit Gelbfieber-Übertragungsrisiko einreisen, eine Internationale Bescheinigung über Impfungen oder Prophylaxe (Gelbe Karte).",
+      "Die Bescheinigung ist auch für Reisende erforderlich, die sich mehr als 12 Stunden im Transit auf einem Flughafen in einem Land mit Gelbfieber-Übertragungsrisiko aufgehalten haben.",
+      "Reisende, die direkt aus Ländern ohne Gelbfieber-Übertragungsrisiko und ohne einen solchen Transit ankommen, müssen diese Bescheinigung in der Regel nicht vorlegen.",
+      "Auch wenn die Bescheinigung nicht für jeden Besucher Pflicht ist, kann eine Gelbfieberimpfung je nach Reiseroute und persönlicher Gesundheit empfehlenswert sein.",
+      "Wir empfehlen dringend, vor der Reise eine reisemedizinische Beratungsstelle oder eine qualifizierte medizinische Fachkraft aufzusuchen.",
       {
         "heading": "Was Sie mitbringen sollten"
       },
-      "Wir empfehlen, Folgendes einzupacken:",
+      "Wir empfehlen, folgende Dinge einzupacken:",
       {
         "list": [
-          "Reisepass und eine gedruckte oder digitale Kopie Ihres äthiopischen E-Visums",
-          "Bequeme Wanderschuhe",
-          "Leichte Kleidung für warme Tage",
-          "Leichte Jacke oder Fleece für kühle Morgen und Abende",
-          "Hut und Sonnenbrille",
-          "Sonnencreme",
-          "Insektenschutzmittel",
-          "Persönliche Medikamente",
-          "Kleine Reiseapotheke",
-          "Kamera",
-          "Powerbank",
-          "Universal-Reiseadapter",
-          "Wiederverwendbare Trinkflasche",
-          "Kleiner Rucksack für Tagesausflüge"
+          "Reisepass und eine ausgedruckte oder digitale Kopie Ihres äthiopischen Visums.",
+          "Unterlagen Ihrer Reiseversicherung.",
+          "Bequeme Wander- und Laufschuhe.",
+          "Leichte, atmungsaktive Kleidung für warme Tage.",
+          "Eine leichte Jacke oder Fleecejacke für kühle Morgen und Abende.",
+          "Hut und Sonnenbrille.",
+          "Sonnenschutzmittel.",
+          "Insektenschutzmittel.",
+          "Ihre persönlichen verschreibungspflichtigen Medikamente.",
+          "Eine kleine Reiseapotheke.",
+          "Kamera und Ersatzakkus.",
+          "Powerbank.",
+          "Universal-Reiseadapter.",
+          "Wiederverwendbare Trinkflasche.",
+          "Kleiner Rucksack für Tagesausflüge.",
+          "Handdesinfektionsmittel und Hygieneartikel.",
+          "Etwas Bargeld in einer weit verbreiteten Fremdwährung."
         ]
       },
+      "Für Trekkingtouren und Ausflüge in die Berge empfehlen wir geeignete Wanderhosen, warme Kleidungsschichten und bei Bedarf wasserdichte Kleidung.",
       {
         "heading": "Wetter und Klima"
       },
-      "Äthiopien bietet eine bemerkenswerte Vielfalt an Klimazonen. Hochlandregionen wie Addis Abeba, Lalibela, Gondar und das Simien-Gebirge sind im Allgemeinen kühl, besonders abends. Tieflandziele wie das Omo-Tal, die Danakil-Senke und der Awash-Nationalpark können extrem heiß sein.",
-      "Bitte packen Sie Kleidung ein, die zu den Regionen auf Ihrer Reiseroute passt.",
-      {
-        "heading": "Respekt vor der lokalen Kultur"
-      },
-      "Äthiopien ist eine der ältesten Zivilisationen Afrikas und die Heimat vielfältiger Kulturen, Sprachen und religiöser Traditionen.",
-      "Wir bitten alle Besucherinnen und Besucher freundlich:",
+      "Dank seiner vielfältigen Landschaft und Höhenlagen bietet Äthiopien eine bemerkenswerte Vielfalt an Klimazonen.",
+      "Ziele im Hochland wie Addis Abeba, Lalibela, Gondar und das Simien-Gebirge sind im Allgemeinen kühler, besonders abends und am frühen Morgen.",
+      "In Tieflandregionen wie dem Omo-Tal, der Danakil-Senke und dem Awash-Nationalpark können extrem hohe Temperaturen herrschen.",
+      "Äthiopien hat im Allgemeinen zwei Hauptjahreszeiten:",
       {
         "list": [
-          "Sich beim Besuch von Kirchen und Klöstern dezent zu kleiden.",
-          "Vor dem Betreten äthiopisch-orthodoxer Kirchen die Schuhe auszuziehen.",
-          "Den Anweisungen ihres Guides zu folgen.",
-          "Vor dem Fotografieren von Menschen um Erlaubnis zu fragen.",
-          "Lokale Bräuche und Zeremonien zu respektieren."
+          "Trockenzeit: etwa Oktober bis Mai.",
+          "Hauptregenzeit: etwa Juni bis September, wobei es regionale Unterschiede gibt."
         ]
       },
-      "Ein Lächeln, ein Gruß und aufrichtiges Interesse werden immer geschätzt.",
+      "Im Süden und in einigen anderen Landesteilen können die Niederschläge anders verteilt sein.",
+      "Bitte packen Sie Kleidung ein, die zu den Zielen Ihrer Reiseroute passt.",
       {
-        "heading": "Besuche bei Stammesgemeinschaften"
+        "heading": "Lokale Kultur und Traditionen respektieren"
       },
-      "Bei Besuchen indigener Gemeinschaften im Omo-Tal ermutigen wir zu einem respektvollen und bedeutungsvollen Austausch.",
-      "Wenn Sie die lokalen Gemeinschaften unterstützen möchten, sprechen Sie bitte zuerst mit Ihrem Guide. Statt Geschenke direkt zu verteilen, empfehlen wir, wann immer möglich, lokale Schulen zu unterstützen oder nützliche Dinge über die Gemeindevorsteher zu besorgen.",
+      "Äthiopien ist eine der ältesten Hochkulturen Afrikas und Heimat vielfältiger Kulturen, Sprachen und religiöser Traditionen.",
+      "Wir bitten alle Besucher freundlich:",
       {
-        "heading": "Fotografieren"
+        "list": [
+          "Beim Besuch von Kirchen, Klöstern und religiösen Stätten angemessene, zurückhaltende Kleidung zu tragen.",
+          "Vor dem Betreten äthiopisch-orthodoxer Kirchen die Schuhe auszuziehen.",
+          "An religiösen und kulturellen Stätten den Anweisungen Ihres Guides zu folgen.",
+          "Menschen vor dem Fotografieren um Erlaubnis zu fragen.",
+          "Lokale Bräuche, religiöse Praktiken und Zeremonien zu respektieren.",
+          "Gottesdienste nicht zu stören.",
+          "Während religiöser Feste und Fastenzeiten besonders rücksichtsvoll zu sein."
+        ]
       },
-      "Äthiopien bietet unglaubliche Fotomotive. Bitte denken Sie daran:",
+      "Ein Lächeln, ein freundlicher Gruß und echtes Interesse an den lokalen Traditionen werden immer geschätzt.",
+      {
+        "heading": "Besuche bei indigenen Gemeinschaften"
+      },
+      "Beim Besuch indigener Gemeinschaften im Omo-Tal und an anderen kulturellen Reisezielen wünschen wir uns respektvolle und bereichernde Begegnungen.",
+      "Bitte beachten Sie:",
+      {
+        "list": [
+          "Fragen Sie immer um Erlaubnis, bevor Sie fotografieren.",
+          "Folgen Sie dem Rat Ihres Guides zu Fotogebühren und lokalen Bräuchen.",
+          "Respektieren Sie traditionelle Zeremonien und das Gemeinschaftsleben.",
+          "Geben Sie Kindern weder Geld noch Geschenke direkt.",
+          "Wenn Sie die Gemeinschaften unterstützen möchten, fragen Sie Ihren Guide nach geeigneten Möglichkeiten.",
+          "Kaufen Sie lokal hergestelltes Kunsthandwerk und lokale Produkte, um traditionelle Lebensgrundlagen zu unterstützen."
+        ]
+      },
+      "Statt Geschenke einzeln zu verteilen, empfehlen wir, lokale Schulen und Gemeinschaftsprojekte über geeignete Vertreter vor Ort zu unterstützen.",
+      {
+        "heading": "Fotografieren und Filmen"
+      },
+      "Äthiopien bietet außergewöhnliche Fotomotive, von historischen Monumenten und farbenfrohen Märkten bis zu traditionellen Gemeinschaften und einzigartigen Landschaften.",
+      "Bitte beachten Sie:",
       {
         "list": [
           "Fragen Sie immer um Erlaubnis, bevor Sie Personen fotografieren.",
-          "Das Fotografieren ist in der Nähe von Militäranlagen, Flughäfen, Regierungsgebäuden und bestimmten Sicherheitsbereichen verboten.",
-          "Bei manchen religiösen Zeremonien kann das Fotografieren eingeschränkt sein."
+          "Manche Gemeinschaften verlangen eine Fotogebühr.",
+          "In bestimmten Kirchen, Museen und religiösen Stätten kann das Fotografieren eingeschränkt sein.",
+          "In der Nähe von militärischen Anlagen, Flughäfen, Regierungsgebäuden und ausgewiesenen Sicherheitsbereichen ist das Fotografieren verboten oder eingeschränkt.",
+          "Folgen Sie den Anweisungen Ihres Guides, wann immer Fotobeschränkungen gelten."
         ]
       },
-      "Ihr Guide weist Sie darauf hin, wann immer Einschränkungen gelten.",
       {
-        "heading": "Drohnen und Ferngläser"
+        "heading": "Drohnen, Ferngläser und Spezialausrüstung"
       },
-      "Drohnen dürfen ohne vorherige Genehmigung der Regierung nicht nach Äthiopien eingeführt werden. Reisenden, die eine Drohne mitbringen, kann sie vom Zoll vorübergehend abgenommen werden, bis die entsprechenden Genehmigungen vorgelegt werden.",
-      "Auch professionelle Filmausrüstung und in manchen Fällen Ferngläser können eine Zollabfertigung erfordern.",
-      "Wenn Sie Spezialausrüstung mitbringen möchten, teilen Sie uns dies bitte vor Ihrer Abreise mit, damit wir Sie zum erforderlichen Vorgehen beraten können.",
+      "Drohnen unterliegen den äthiopischen Luftfahrt-, Einfuhr- und Sicherheitsvorschriften.",
+      "Reisende sollten Drohnen nur nach Erhalt der erforderlichen Genehmigungen und nach vorheriger Klärung der geltenden Zoll- und Luftfahrtbestimmungen nach Äthiopien mitbringen oder dort einsetzen.",
+      "Nicht genehmigte Drohnen können vom Zoll oder anderen Behörden einbehalten werden.",
+      "Auch professionelle Filmausrüstung, kommerzielle Fotoausrüstung und andere Spezialgeräte können zusätzliche Unterlagen oder Genehmigungen erfordern.",
+      "Wenn Sie Drohnen, Ferngläser oder spezielle Filmausrüstung mitbringen möchten, informieren Sie uns bitte rechtzeitig vor der Abreise, damit wir Sie zu den entsprechenden Verfahren beraten können.",
       {
-        "heading": "Geld und Bezahlen"
+        "heading": "Geld und Bezahlung"
       },
-      "Der äthiopische Birr (ETB) ist die offizielle Währung. Kreditkarten werden in vielen Hotels und Restaurants in Addis Abeba akzeptiert, doch in vielen Teilen des Landes ist Bargeld weiterhin unverzichtbar.",
-      "Wir empfehlen, US-Dollar oder Euro zum Umtauschen mitzubringen. Geldautomaten gibt es in größeren Städten, in abgelegenen Reisezielen jedoch möglicherweise nicht.",
-      {
-        "heading": "Inlandsflüge"
-      },
-      "Ethiopian Airlines betreibt eines der größten Inlandsnetze Afrikas.",
-      "Wenn Ihre internationalen und innerstaatlichen Tickets separat gebucht wurden:",
+      "Der äthiopische Birr (ETB) ist die offizielle Währung Äthiopiens.",
+      "Kredit- und Debitkarten, vor allem Visa und Mastercard, werden in vielen Hotels, Restaurants und Geschäften in Addis Abeba und anderen größeren Städten akzeptiert.",
+      "In vielen kleineren Orten und abgelegenen Regionen ist Bargeld jedoch weiterhin unverzichtbar.",
+      "Wir empfehlen:",
       {
         "list": [
-          "Holen Sie nach der Ankunft in Addis Abeba Ihr Gepäck ab.",
-          "Durchlaufen Sie die Einreise- und Zollkontrolle.",
-          "Geben Sie Ihr Gepäck für Ihren Inlandsflug erneut auf."
+          "Eine angemessene Summe in US-Dollar oder Euro mitzubringen.",
+          "Devisen nur bei autorisierten Banken oder lizenzierten Wechselstuben zu tauschen.",
+          "Etwas äthiopische Birr für kleine Einkäufe und persönliche Ausgaben bereitzuhalten.",
+          "Ihre Bank vor der Reise zu informieren, um Probleme mit internationalen Kartenzahlungen zu vermeiden.",
+          "Bei Reisen in abgelegene Gebiete etwas Bargeld mitzuführen."
         ]
       },
-      "Bitte beachten Sie, dass sich die Flugpläne von Inlandsflügen aus betrieblichen oder wetterbedingten Gründen gelegentlich ändern können. In diesem Fall hilft Ihnen unser Team mit alternativen Lösungen.",
+      "Geldautomaten gibt es in größeren Städten, in ländlichen Regionen sind sie jedoch seltener und nicht immer zuverlässig.",
+      "Bitte beachten Sie, dass in Äthiopien Devisenvorschriften gelten. Nutzen Sie autorisierte Wechselstellen.",
       {
-        "heading": "Freigepäck auf Inlandsflügen"
+        "heading": "Inlandsflüge in Äthiopien"
       },
-      "Für Inlandsflüge gelten Gepäckbeschränkungen. Wenn Ihr internationaler Flug mit Ethiopian Airlines auf demselben Ticket gebucht ist, gilt in der Regel Ihre internationale Freigepäckmenge. Bei separater Buchung können niedrigere Gepäckgrenzen gelten.",
-      "Bitte kontaktieren Sie uns, wenn Sie sich über Ihre Freigepäckmenge nicht sicher sind.",
-      {
-        "heading": "Gesundheit und Sicherheit"
-      },
-      "Ihr Wohlbefinden hat für uns Priorität. Wir empfehlen:",
+      "Ethiopian Airlines betreibt ein umfangreiches Inlandsflugnetz, das Addis Abeba mit vielen wichtigen Reisezielen verbindet, darunter Lalibela, Gondar, Axum, Bahir Dar, Arba Minch, Jinka, Dire Dawa und weitere Regionalziele.",
+      "Wenn Ihre internationalen Flüge und Ihre Inlandsflüge getrennt gebucht sind, müssen Sie möglicherweise:",
       {
         "list": [
-          "Eine umfassende Reiseversicherung.",
-          "Verschreibungspflichtige Medikamente mitzubringen.",
-          "Grundlegende Medikamente gegen Kopfschmerzen, Magenbeschwerden und Reiseübelkeit dabeizuhaben.",
-          "Nur Wasser aus Flaschen oder gefiltertes Wasser zu trinken.",
-          "Sonnencreme zu verwenden und ausreichend zu trinken."
+          "Nach der Ankunft in Addis Abeba Ihr aufgegebenes Gepäck abholen.",
+          "Die Einreise- und Zollformalitäten erledigen.",
+          "Zum Inlandsterminal wechseln.",
+          "Für Ihren Inlandsflug erneut einchecken."
         ]
       },
-      "Reisende aus Ländern, in denen Gelbfieber vorkommt, müssen eine gültige Gelbfieber-Impfbescheinigung vorlegen. Bitte prüfen Sie vor Ihrer Abreise die aktuellen Einreisebestimmungen.",
+      "Wenn Ihre internationalen Flüge und Inlandsflüge auf einem durchgehenden Ticket ausgestellt sind, kann die Gepäckweiterleitung anders geregelt sein.",
+      "Bitte planen Sie bei getrennt gebuchten Tickets genügend Zeit für Einreise, Gepäckausgabe und Terminalwechsel ein.",
+      "Die Flugpläne für Inlandsflüge können sich aus betrieblichen Gründen, wetterbedingt oder aus anderen Gründen gelegentlich ändern.",
+      "Sollte dies während Ihrer Reise geschehen, hilft Ihnen unser Team nach Möglichkeit bei alternativen Arrangements.",
       {
-        "heading": "Höhe"
+        "heading": "Freigepäck bei Inlandsflügen"
       },
-      "Viele Reiseziele in Äthiopien liegen über 2.000 Metern (6.500 Fuß), darunter Addis Abeba und Lalibela. Am ersten Tag können leichte Höhensymptome auftreten. Wir empfehlen:",
+      "Das Freigepäck bei Inlandsflügen hängt von der Fluggesellschaft, der Ticketart und den geltenden Tarifbedingungen ab.",
+      "Wenn Ihr Inlandsflug zusammen mit einem berechtigten internationalen Ticket von Ethiopian Airlines ausgestellt wurde, kann das internationale Freigepäck gelten.",
+      "Wenn Ihr Inlandsflug separat gebucht ist, kann ein anderes und möglicherweise geringeres Freigepäck gelten.",
+      "Wir empfehlen, vor der Abreise die Bedingungen Ihres Tickets zu prüfen.",
+      "Wenn Sie mit Übergepäck oder sperrigem Gepäck reisen, informieren Sie uns bitte vorab, damit wir Ihnen bei der Planung helfen können.",
+      {
+        "heading": "Gesundheit, Impfungen und Sicherheit"
+      },
+      "Ihr Wohlbefinden hat für uns höchste Priorität.",
+      "Wir empfehlen, sich vor der Reise von einer qualifizierten reisemedizinischen Fachkraft zu den Impfungen und vorbeugenden Medikamenten beraten zu lassen, die für Ihre Reiseroute sinnvoll sind.",
+      "Je nach Ihren Reiseplänen kann Ihre medizinische Fachkraft unter anderem folgende Themen ansprechen:",
       {
         "list": [
-          "Viel Wasser zu trinken",
-          "Übermäßigen Alkoholkonsum zu vermeiden",
-          "Es nach der Ankunft ruhig angehen zu lassen"
+          "Hepatitis A und B.",
+          "Typhus.",
+          "Tetanus und andere Standardimpfungen.",
+          "Gelbfieberimpfung.",
+          "Tollwutimpfung bei bestimmten Reiserouten.",
+          "Malariaprophylaxe für Gebiete mit Malariarisiko."
         ]
       },
+      "Das Malariarisiko ist in Äthiopien regional sehr unterschiedlich. Addis Abeba gilt im Allgemeinen als malariafrei, während in einigen Tiefland- und südlichen Regionen ein Malariarisiko besteht.",
+      "Bitte folgen Sie den ärztlichen Empfehlungen für Ihre Reiseziele und Ihre persönliche Gesundheit.",
+      "Weitere Empfehlungen:",
+      {
+        "list": [
+          "Bewahren Sie verschreibungspflichtige Medikamente in der Originalverpackung auf.",
+          "Trinken Sie versiegeltes Flaschenwasser oder ordnungsgemäß aufbereitetes und gefiltertes Wasser.",
+          "Trinken Sie kein unbehandeltes Wasser.",
+          "Waschen Sie sich regelmäßig die Hände.",
+          "Verwenden Sie bei Bedarf Insektenschutzmittel.",
+          "Schützen Sie sich vor zu starker Sonneneinstrahlung.",
+          "Trinken Sie ausreichend, besonders in heißen Tieflandregionen.",
+          "Führen Sie eine kleine persönliche Reiseapotheke mit."
+        ]
+      },
+      "In abgelegenen Regionen sind medizinische Einrichtungen und Rettungsdienste möglicherweise nur eingeschränkt verfügbar. Eine umfassende Reiseversicherung mit medizinischer Notfallevakuierung wird dringend empfohlen.",
+      {
+        "heading": "Höhe und Akklimatisierung"
+      },
+      "Viele Reiseziele in Äthiopien liegen in großer Höhe.",
+      "Zum Beispiel:",
+      {
+        "list": [
+          "Addis Abeba: etwa 2.355 Meter über dem Meeresspiegel.",
+          "Lalibela: etwa 2.500 Meter.",
+          "Gondar: etwa 2.100 Meter.",
+          "Simien-Gebirge: Viele Trekkinggebiete liegen über 3.000 Metern."
+        ]
+      },
+      "Manche Besucher spüren leichte höhenbedingte Beschwerden, besonders in den ersten Tagen ihrer Reise.",
+      "Wir empfehlen:",
+      {
+        "list": [
+          "Ausreichend Wasser zu trinken.",
+          "Sich Zeit für die Akklimatisierung zu nehmen.",
+          "Übermäßigen Alkoholkonsum zu vermeiden.",
+          "Es am ersten Tag in großer Höhe ruhig angehen zu lassen.",
+          "Ihren Guide zu informieren, wenn Sie Kopfschmerzen, Schwindel, Übelkeit oder ungewöhnliche Atemnot bemerken."
+        ]
+      },
+      "Suchen Sie ärztliche Hilfe, wenn die Beschwerden stark sind oder sich verschlimmern.",
       {
         "heading": "Strom und Internet"
       },
-      "Die Stromspannung beträgt 220 Volt (50 Hz), die Steckdosen entsprechen dem europäischen Standard (Typ C, E und F). Gelegentlich kommt es zu Stromausfällen. Wir empfehlen, Folgendes mitzubringen:",
+      "In Äthiopien beträgt die Netzspannung etwa 220–240 Volt bei 50 Hz.",
+      "Üblich sind die Steckertypen C, F und G. Wir empfehlen, einen Universal-Reiseadapter mitzubringen.",
+      "Besonders in abgelegenen Gebieten kann es gelegentlich zu Stromausfällen kommen.",
+      "Wir empfehlen, Folgendes dabeizuhaben:",
       {
         "list": [
-          "Universal-Reiseadapter",
-          "Powerbank",
-          "Ersatz-Ladekabel"
+          "Universal-Reiseadapter.",
+          "Powerbank.",
+          "Ersatz-Ladekabel.",
+          "Kamera-Akkus.",
+          "Bei Bedarf tragbare Ladegeräte."
         ]
       },
-      "WLAN ist in vielen Hotels verfügbar, die Geschwindigkeit kann jedoch schwanken. Lokale SIM-Karten können bei der Ankunft gekauft werden.",
+      "In vielen Hotels gibt es WLAN, Geschwindigkeit und Zuverlässigkeit unterscheiden sich jedoch je nach Ort.",
+      "In abgelegenen Gebieten, vor allem in Nationalparks, Bergregionen und ländlichen Gemeinden, kann die Internetverbindung eingeschränkt sein.",
       {
-        "heading": "Straßenverhältnisse"
+        "heading": "Mobilfunknetz und lokale SIM-Karten"
       },
-      "Die Straßenverhältnisse sind in Äthiopien sehr unterschiedlich. Viele Fernstraßen sind asphaltiert, während Straßen in abgelegenen Regionen holprig oder unbefestigt sein können. Unsere erfahrenen Fahrer und sorgfältig gewarteten Fahrzeuge sorgen für eine möglichst sichere und angenehme Reise.",
-      {
-        "heading": "Verantwortungsvoller Tourismus"
-      },
-      "Extraordinary Ethiopia Tours setzt sich für verantwortungsvollen Tourismus ein. Wir ermutigen alle Gäste:",
+      "Besucher können lokale SIM-Karten bei autorisierten Telekommunikationsanbietern kaufen, darunter Ethio telecom und Safaricom Ethiopia.",
+      "SIM-Karten sind in der Regel in autorisierten Verkaufsstellen und an ausgewählten Schaltern am Flughafen erhältlich.",
+      "Dafür können ein gültiger Reisepass und eine Registrierung erforderlich sein.",
+      "Wir empfehlen, Folgendes zu prüfen:",
       {
         "list": [
-          "Lokale Traditionen zu respektieren.",
-          "Plastikmüll zu reduzieren.",
-          "Lokale Unternehmen zu unterstützen.",
-          "Die Tierwelt zu schützen.",
-          "Keinen Müll zu hinterlassen.",
-          "Dazu beizutragen, das Natur- und Kulturerbe Äthiopiens für künftige Generationen zu bewahren."
+          "Ob Ihr Mobiltelefon entsperrt ist (ohne SIM-Lock).",
+          "Die verfügbaren Datenpakete.",
+          "Die Netzabdeckung entlang Ihrer Reiseroute.",
+          "Die Roaminggebühren Ihres Anbieters zu Hause."
         ]
       },
+      "Die Netzabdeckung ist in größeren Orten und Städten im Allgemeinen besser als in abgelegenen ländlichen Regionen.",
+      {
+        "heading": "Straßenverhältnisse und Transport"
+      },
+      "Die Straßenverhältnisse sind in Äthiopien sehr unterschiedlich.",
+      "Die großen Fernstraßen sind in der Regel asphaltiert, während Straßen in abgelegenen Regionen, Nationalparks und Bergregionen holprig, unbefestigt oder von der Jahreszeit beeinträchtigt sein können.",
+      "Lange Strecken können mehrere Stunden Fahrt bedeuten, und die Fahrzeiten hängen von den Straßenverhältnissen ab.",
+      "Unser Team arbeitet mit erfahrenen Fahrern und Fahrzeugen, die für die Ziele Ihrer Reiseroute geeignet sind.",
+      "Für Ihren Komfort und Ihre Sicherheit empfehlen wir:",
+      {
+        "list": [
+          "Während der gesamten Fahrt angeschnallt zu bleiben.",
+          "Den Anweisungen Ihres Fahrers zu folgen.",
+          "Wasser und persönliche Dinge griffbereit zu haben.",
+          "Ihrem Guide Bescheid zu geben, wenn Sie eine Pause brauchen.",
+          "Flexibel zu bleiben, falls die Straßenverhältnisse unerwartet sind."
+        ]
+      },
+      {
+        "heading": "Sicherheit und Reisehinweise"
+      },
+      "Die Sicherheitslage kann sich von Region zu Region unterscheiden und sich mit der Zeit ändern.",
+      "Wir empfehlen dringend, vor der Reise die aktuellen offiziellen Reisehinweise Ihrer Regierung zu prüfen.",
+      "Für bestimmte Regionen oder Strecken können Reisebeschränkungen, Sicherheitsbedenken oder eine eingeschränkte Erreichbarkeit gelten.",
+      "Extraordinary Ethiopia Tours beobachtet die Lage vor Ort und informiert die Gäste über wichtige Entwicklungen, die ihre Reiseroute betreffen können.",
+      "Wir behalten uns vor, Routen, Aktivitäten oder Reisearrangements bei Bedarf zu ändern, wenn Sicherheitsentwicklungen, behördliche Beschränkungen oder andere Umstände die Sicherheit oder Durchführung einer Reise beeinträchtigen.",
+      "Ihre Sicherheit und Ihr Wohlbefinden haben für uns weiterhin Vorrang.",
+      {
+        "heading": "Verantwortungsvoller und nachhaltiger Tourismus"
+      },
+      "Extraordinary Ethiopia Tours setzt sich für verantwortungsvollen Tourismus und die Unterstützung lokaler Gemeinschaften ein.",
+      "Wir ermutigen alle unsere Gäste:",
+      {
+        "list": [
+          "Lokale Kulturen und Traditionen zu respektieren.",
+          "Plastikmüll zu vermeiden.",
+          "Lokale Betriebe zu unterstützen.",
+          "Lokal hergestelltes Kunsthandwerk zu kaufen.",
+          "Wildtiere und ihre Lebensräume zu respektieren.",
+          "Wilde Tiere weder zu füttern noch zu stören.",
+          "Die Regeln der Nationalparks zu befolgen.",
+          "Keinen Müll zurückzulassen.",
+          "Dazu beizutragen, Äthiopiens Natur- und Kulturerbe für kommende Generationen zu bewahren."
+        ]
+      },
+      "Wenn wir verantwortungsvoll reisen, können wir dazu beitragen, dass Äthiopiens bemerkenswertes Erbe auch für künftige Generationen geschützt bleibt.",
       {
         "heading": "Trinkgeld"
       },
-      "Trinkgeld ist freiwillig, wird aber sehr geschätzt. Wenn Sie mit dem Service Ihres Guides, Fahrers oder der lokalen Mitarbeitenden zufrieden sind, ist ein Trinkgeld eine aufmerksame Anerkennung ihrer harten Arbeit. Ihre Reiseleitung berät Sie gern zu den lokalen Gepflogenheiten beim Trinkgeld.",
+      "Trinkgeld ist in Äthiopien freiwillig, wird aber sehr geschätzt.",
+      "Wenn Sie mit den Leistungen Ihres Guides, Fahrers, Kochs, des Hotelpersonals oder des lokalen Teams zufrieden sind, ist ein Trinkgeld eine aufmerksame Art, ihre Arbeit anzuerkennen.",
+      "Es gibt keinen festen Betrag, die Höhe des Trinkgelds liegt ganz in Ihrem Ermessen.",
+      "Ihr Reiseleiter berät Sie gern zu den örtlichen Gepflogenheiten beim Trinkgeld.",
       {
-        "heading": "Barrierefreiheit"
+        "heading": "Barrierefreiheit und Mobilität"
       },
-      "Einige Reiseziele umfassen unebenes Gelände, steile Stufen und abgelegene Orte, die für Rollstühle möglicherweise nicht geeignet sind. Wenn Sie in Ihrer Mobilität eingeschränkt sind, informieren Sie uns bitte vor der Buchung, damit wir Ihnen die passendsten Lösungen empfehlen können.",
+      "An manchen Reisezielen in Äthiopien erwarten Sie unebenes Gelände, steile Stufen, felsige Wege und abgelegene Orte, die für Besucher mit eingeschränkter Mobilität möglicherweise nicht geeignet sind.",
+      "Die Felsenkirchen von Lalibela, Trekkingrouten in den Bergen und einige kulturelle Reiseziele können viel Gehen und körperliche Anstrengung erfordern.",
+      "Wenn Sie in Ihrer Mobilität eingeschränkt sind oder besondere Anforderungen an die Barrierefreiheit haben, informieren Sie uns bitte vor der Buchung, damit wir passende Arrangements empfehlen und mögliche Alternativen besprechen können.",
       {
-        "heading": "Flexible Reiseroute"
+        "heading": "Flexible Reiserouten und unerwartete Änderungen"
       },
-      "Wir bemühen uns stets, die Tour genau wie geplant durchzuführen, doch gelegentlich können kleinere Anpassungen der Reiseroute aufgrund von Wetter, Straßenverhältnissen, lokalen Ereignissen, behördlichen Vorschriften oder Flugplanänderungen erforderlich sein. Alle Änderungen erfolgen stets mit Blick auf Ihre Sicherheit, Ihren Komfort und Ihr gesamtes Reiseerlebnis.",
+      "Wir sind stets bestrebt, Ihre Reise gemäß der vereinbarten Route durchzuführen.",
+      "Gelegentlich können jedoch kleinere oder größere Anpassungen notwendig werden, etwa aufgrund von:",
       {
-        "heading": "Notfallkontakt"
+        "list": [
+          "Wetterbedingungen.",
+          "Straßenverhältnissen.",
+          "Änderungen oder Annullierungen von Inlandsflügen.",
+          "Lokalen Veranstaltungen und religiösen Festen.",
+          "Behördlichen Vorschriften.",
+          "Sicherheitsentwicklungen.",
+          "Anderen unvorhersehbaren Umständen."
+        ]
       },
-      "Bitte speichern Sie unsere Kontaktdaten vor Ihrer Ankunft. Wenn Sie während Ihrer Reise zu irgendeinem Zeitpunkt Hilfe benötigen, ist unser Team rund um die Uhr für Sie da.",
+      "Wenn Anpassungen notwendig sind, informieren wir Sie und bemühen uns nach Kräften um passende Alternativen.",
+      "Alle Änderungen erfolgen mit Blick auf Ihre Sicherheit, Ihren Komfort und Ihr gesamtes Reiseerlebnis.",
+      {
+        "heading": "Zeitzone und Ortszeit"
+      },
+      "In Äthiopien gilt ganzjährig die Ostafrikanische Zeit (EAT), also UTC+3.",
+      "Im Alltag verwendet Äthiopien außerdem eine traditionelle 12-Stunden-Zählung.",
+      "Um Missverständnisse bei Flughafenabholungen, Inlandsflügen und anderen Aktivitäten zu vermeiden, verwenden wir in unseren Reiseverläufen und Buchungsbestätigungen die internationale 24-Stunden-Zeitangabe.",
+      {
+        "heading": "Notfallkontakt und Unterstützung"
+      },
+      "Bitte speichern Sie unsere Kontaktdaten vor Ihrer Ankunft.",
+      "Wenn Sie während Ihrer Reise Unterstützung brauchen, wenden Sie sich bitte an unser Team.",
       "Extraordinary Ethiopia Tours",
       {
         "list": [
@@ -354,13 +542,18 @@
           "Website: www.extraordinaryethiopiatours.com"
         ]
       },
+      "Wir unterstützen Sie während Ihrer gesamten Reise bei Reisearrangements, Fragen zum Reiseverlauf und anderen Anliegen rund um Ihre Tour.",
+      "Bei akuten medizinischen oder anderen Notfällen wenden Sie sich bitte an die zuständigen örtlichen Rettungsdienste oder suchen Sie die nächste medizinische Einrichtung auf.",
       {
-        "heading": "Wir freuen uns auf Sie"
+        "heading": "Wir freuen uns darauf, Sie in Äthiopien willkommen zu heißen!"
       },
-      "Noch einmal vielen Dank, dass Sie sich für Extraordinary Ethiopia Tours entschieden haben. Unser gesamtes Team setzt sich dafür ein, Ihnen ein authentisches, sicheres und unvergessliches Erlebnis zu bieten, während Sie die bemerkenswerte Geschichte, Kultur, Tierwelt und Landschaften Äthiopiens entdecken.",
-      "Wir wünschen Ihnen eine angenehme Reise und freuen uns darauf, Sie bald willkommen zu heißen.",
-      "Herzliche Grüße",
-      "Maereg Tefere, Gründer & Reisespezialist, Extraordinary Ethiopia Tours"
+      "Nochmals vielen Dank, dass Sie sich für Extraordinary Ethiopia Tours entschieden haben.",
+      "Unser gesamtes Team setzt sich dafür ein, Ihnen ein authentisches, angenehmes und unvergessliches Erlebnis zu bieten, während Sie Äthiopiens außergewöhnliche Geschichte, alte Hochkulturen, vielfältige Kulturen, faszinierende Tierwelt und atemberaubende Landschaften entdecken.",
+      "Von den prachtvollen Felsenkirchen Lalibelas über die eindrucksvollen Landschaften der Danakil-Senke und die kulturelle Vielfalt des Omo-Tals bis zum spektakulären Simien-Gebirge: Wir freuen uns darauf, die Schönheit unseres Landes mit Ihnen zu teilen.",
+      "Wir wünschen Ihnen eine angenehme Reise und freuen uns darauf, Sie in Äthiopien willkommen zu heißen!",
+      "Herzliche Grüße,",
+      "Maereg Tefere, Gründer & Reisespezialist, Extraordinary Ethiopia Tours",
+      "Entdecken Sie Äthiopien. Erleben Sie das Außergewöhnliche!"
     ]
   }
 }
