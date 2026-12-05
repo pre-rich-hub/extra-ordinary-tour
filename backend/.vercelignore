@@ -1,3 +1,9 @@
 # Run by hand against the database, never at request time. seed-catalog.ts
 # reads the frontend's data files, so it must not join the backend type check.
 scripts/
+
+# Vercel's Express builder type-checks every .ts file it traces under the
+# project. The page tests import the frontend's source data, which drags the
+# frontend's "@/" path aliases into the backend compiler. Tests never run at
+# request time, so keep them out of the deployment.
+tests/
