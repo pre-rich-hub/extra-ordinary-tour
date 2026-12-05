@@ -12,6 +12,7 @@ import { CtaBand } from '@/components/layout/cta-band'
 import { GuideSections } from '@/components/layout/guide-sections'
 import { SectionNav } from '@/components/ui/section-nav'
 import { getAboutEthiopia } from '@/features/about-ethiopia/data/localized'
+import { getEditedPage } from '@/features/site/server/pages'
 import {
   MajorDestinations,
   majorDestinationSlugs,
@@ -49,7 +50,8 @@ export default async function AboutEthiopiaPage({
   setRequestLocale(locale)
   const copy = await getCopy()
 
-  const sections = getAboutEthiopia(locale)
+  const sections =
+    (await getEditedPage('aboutEthiopia')) ?? getAboutEthiopia(locale)
   const destinations = await getDestinationsData(locale)
   const featured = majorDestinationSlugs.flatMap(
     (slug) => destinations.find((d) => d.slug === slug) ?? [],

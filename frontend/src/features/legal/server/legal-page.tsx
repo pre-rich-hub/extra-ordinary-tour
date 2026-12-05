@@ -10,6 +10,7 @@ import { pageGraph } from '@/lib/seo/schema'
 import { site } from '@/lib/seo/entities'
 import { LegalDocument } from '../components/legal-document'
 import { getLegalDocument, type LegalDocumentKey } from '../data/localized'
+import { getEditedPage } from '@/features/site/server/pages'
 
 type Params = { params: Promise<{ locale: string }> }
 
@@ -54,7 +55,11 @@ export async function LegalPage({
   setRequestLocale(locale)
   const copy = await getCopy()
   const crumbs = [{ label: copy('Home'), href: '/' }, { label: copy(label) }]
-  const { document: legal, translated } = getLegalDocument(document, locale)
+  // Text the admin rewrote is English only until it is translated again.
+  const edited = await getEditedPage(document)
+  const { document: legal, translated } = edited
+    ? { document: edited, translated: false }
+    : getLegalDocument(document, locale)
 
   return (
     <>

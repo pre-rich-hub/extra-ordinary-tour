@@ -12,6 +12,7 @@ import { CtaBand } from '@/components/layout/cta-band'
 import { GuideSections } from '@/components/layout/guide-sections'
 import { SectionNav } from '@/components/ui/section-nav'
 import { getTravelGuide } from '@/features/travel-guide/data/localized'
+import { getEditedPage } from '@/features/site/server/pages'
 
 export async function generateMetadata({
   params,
@@ -44,7 +45,7 @@ export default async function TravelGuidePage({
   setRequestLocale(locale)
   const copy = await getCopy()
 
-  const sections = getTravelGuide(locale)
+  const sections = (await getEditedPage('travelGuide')) ?? getTravelGuide(locale)
   const crumbs = [
     { label: copy('Home'), href: '/' },
     { label: copy('Travel Guide') },

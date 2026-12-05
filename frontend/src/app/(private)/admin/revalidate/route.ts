@@ -2,7 +2,7 @@ import { revalidateTag } from 'next/cache'
 import { NextResponse } from 'next/server'
 import { hasValidAdminSession } from '@/features/auth/server/session'
 
-const contentTags = ['tours', 'destinations', 'blog', 'gallery', 'testimonials', 'site']
+const contentTags = ['tours', 'destinations', 'blog', 'gallery', 'testimonials', 'site', 'pages']
 
 // Public pages are cached for a week. The admin calls this after a content
 // write so the change shows on the next request rather than after that window.

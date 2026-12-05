@@ -10,7 +10,7 @@ export type AdminApiEnvelope<T> = {
 }
 
 const publicContent =
-  /^\/api\/v1\/admin\/(tours|destinations|gallery|blog|categories|testimonials|site-settings)(\/|$)/
+  /^\/api\/v1\/admin\/(tours|destinations|gallery|blog|categories|testimonials|site-settings|pages)(\/|$)/
 
 const cacheTagFor: Record<string, string> = {
   tours: 'tours',
@@ -20,6 +20,7 @@ const cacheTagFor: Record<string, string> = {
   categories: 'tours',
   testimonials: 'testimonials',
   'site-settings': 'site',
+  pages: 'pages',
 }
 
 /** Purge the cached public pages for a tag. The write already succeeded, so never fail. */
@@ -59,7 +60,9 @@ export async function adminRequest<T>(
 
   const write = init.method && init.method !== 'GET'
   const resource = publicContent.exec(path)?.[1]
-  if (write && resource) await refreshPublicSite(cacheTagFor[resource])
+  // A section photo upload changes nothing public until the page is saved.
+  const upload = path.startsWith('/api/v1/admin/pages/images')
+  if (write && resource && !upload) await refreshPublicSite(cacheTagFor[resource])
 
   return payload.data
 }
