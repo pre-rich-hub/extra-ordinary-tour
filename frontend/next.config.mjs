@@ -6,6 +6,10 @@ import { isProductionDeployment } from './src/lib/seo/environment.mjs'
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Self-contained server for the cPanel (CloudLinux Node.js) deploy. Vercel
+  // ignores this and keeps building serverless functions.
+  output: 'standalone',
+  poweredByHeader: false,
   // Pin the workspace root to this project. Without it Next walks up to the
   // user's home directory because a stray lockfile lives there, which widens
   // output tracing and produces misleading build warnings.
@@ -122,7 +126,11 @@ const nextConfig = {
   },
   async rewrites() {
     const apiBase = resolveApiBase(process.env.API_BASE_URL)
-    return [{ source: '/api/:path*', destination: `${apiBase}/api/:path*` }]
+    return [
+      { source: '/api/:path*', destination: `${apiBase}/api/:path*` },
+      // Local-storage uploads are served by the backend; keep them same-origin.
+      { source: '/assets/:path*', destination: `${apiBase}/assets/:path*` },
+    ]
   },
 }
 

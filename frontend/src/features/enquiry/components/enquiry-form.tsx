@@ -8,6 +8,7 @@ import { Check, ArrowRight, ChevronDown } from 'lucide-react'
 import { journeyStyles } from '@/features/tours/data/journey-styles'
 import { dialCodes } from '../data/dial-codes'
 import { submitContact } from '../api/client'
+import { ApiError } from '@/lib/api/client'
 
 export function EnquiryForm({
   defaultStyles = [],
@@ -133,8 +134,12 @@ export function EnquiryForm({
           try {
             await submitContact({ name, email, message: lines.join('\n') })
             setSubmitted(true)
-          } catch {
-            setError(copy('Something went wrong. Please try again.'))
+          } catch (err) {
+            setError(
+              err instanceof ApiError && err.status === 422
+                ? err.message
+                : copy('Something went wrong. Please try again.'),
+            )
           } finally {
             setSending(false)
           }
