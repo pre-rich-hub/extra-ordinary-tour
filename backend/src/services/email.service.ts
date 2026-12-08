@@ -1,3 +1,6 @@
+// Static import: under CloudLinux lsnode a lazy import("nodemailer") inside a
+// request resolved with no exports, so alerts were silently dropped.
+import nodemailer from "nodemailer";
 import { env } from "../config/env.js";
 import { logger } from "../config/pino.js";
 
@@ -6,6 +9,7 @@ type SendEmailInput = {
   subject: string;
   html: string;
   replyTo?: string;
+  from?: string;
 };
 
 function escapeHtml(value: string): string {
@@ -47,7 +51,7 @@ async function sendWithResend(input: SendEmailInput) {
       Authorization: `Bearer ${env.RESEND_API_KEY}`,
     },
     body: JSON.stringify({
-      from: env.SMTP_FROM,
+      from: input.from ?? env.SMTP_FROM,
       to: [input.to],
       subject: input.subject,
       html: input.html,
@@ -62,8 +66,7 @@ async function sendWithResend(input: SendEmailInput) {
 }
 
 async function sendWithSmtp(input: SendEmailInput) {
-  const nodemailer = await import("nodemailer");
-  const transporter = nodemailer.default.createTransport({
+  const transporter = nodemailer.createTransport({
     host: env.SMTP_HOST,
     port: env.SMTP_PORT,
     secure: env.SMTP_PORT === 465,
@@ -77,7 +80,7 @@ async function sendWithSmtp(input: SendEmailInput) {
   });
 
   await transporter.sendMail({
-    from: env.SMTP_FROM,
+    from: input.from ?? env.SMTP_FROM,
     to: input.to,
     subject: input.subject,
     html: input.html,
@@ -88,6 +91,12 @@ async function sendWithSmtp(input: SendEmailInput) {
 
 export async function sendEmail(input: SendEmailInput) {
   await sendMail(input);
+}
+
+// Mail a mailbox sends to itself (info@ -> info@) can be filed under Trash by
+// the server, so admin alerts may use a different From on the same domain.
+function adminAlertFrom(): string | undefined {
+  return env.ADMIN_ALERT_FROM || undefined;
 }
 
 // ---------------------------------------------------------------------------
@@ -103,6 +112,7 @@ export async function sendContactAdminEmail(data: {
 
   await sendEmail({
     to: env.ADMIN_EMAIL,
+    from: adminAlertFrom(),
     replyTo: data.email,
     subject: `New Contact Inquiry - ${data.name}`,
     html: `
@@ -127,6 +137,7 @@ export async function sendBookingAdminEmail(data: {
 
   await sendEmail({
     to: env.ADMIN_EMAIL,
+    from: adminAlertFrom(),
     replyTo: data.email,
     subject: `New Booking Inquiry (#${data.bookingId}) - ${data.fullName}`,
     html: `

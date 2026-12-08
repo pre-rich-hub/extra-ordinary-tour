@@ -32,6 +32,8 @@ const envSchema = z.object({
   EMAIL_PROVIDER: z.enum(["smtp", "resend"]).default("smtp"),
   RESEND_API_KEY: z.string().optional().default(""),
   ADMIN_EMAIL: z.string().optional().default(""),
+  // Optional From for alerts sent to ADMIN_EMAIL (defaults to SMTP_FROM).
+  ADMIN_ALERT_FROM: z.string().optional().default(""),
   ADMIN_PASSWORD: z.string().optional().default(""),
   EMAIL_ENABLED: z.preprocess(envBoolean, z.boolean()).default(false),
 

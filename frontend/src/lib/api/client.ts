@@ -24,6 +24,36 @@ type ApiEnvelope<T> = {
   success: boolean
   message?: string
   data?: T
+  errors?: { path?: string; message?: string }[]
+}
+
+// Carries the HTTP status so forms can tell a fixable input problem (422)
+// from an outage.
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message)
+  }
+}
+
+const FIELD_LABELS: Record<string, string> = {
+  name: 'Name',
+  email: 'Email',
+  message: 'Message',
+}
+
+// "Validation failed" alone tells a visitor nothing; name the field instead.
+function describeErrors(errors: ApiEnvelope<unknown>['errors']): string | undefined {
+  const parts = (errors ?? [])
+    .map((e) => {
+      const field = e.path?.split('.').pop() ?? ''
+      const label = FIELD_LABELS[field] ?? field
+      return e.message ? (label ? `${label}: ${e.message}` : e.message) : ''
+    })
+    .filter(Boolean)
+  return parts.length ? parts.join(' ') : undefined
 }
 
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -45,7 +75,12 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   }
 
   if (!response.ok || !envelope?.success) {
-    throw new Error(envelope?.message ?? `Request failed (${response.status})`)
+    throw new ApiError(
+      describeErrors(envelope?.errors) ??
+        envelope?.message ??
+        `Request failed (${response.status})`,
+      response.status,
+    )
   }
 
   return envelope.data as T

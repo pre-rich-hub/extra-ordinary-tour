@@ -1,9 +1,10 @@
 generator client {
   provider = "prisma-client-js"
   // "native" resolves on whichever machine runs the install, which is not
-  // necessarily the one that serves traffic. Naming the deploy target too means
-  // the serverless host does not depend on that coincidence.
-  binaryTargets = ["native", "debian-openssl-3.0.x"]
+  // necessarily the one that serves traffic. Naming the deploy targets too means
+  // neither host depends on that coincidence: Debian for Vercel, RHEL for the
+  // CloudLinux cPanel server (OpenSSL 1.1 there today, 1.0/3.0 kept as fallbacks).
+  binaryTargets = ["native", "debian-openssl-3.0.x", "rhel-openssl-1.1.x", "rhel-openssl-1.0.x", "rhel-openssl-3.0.x"]
 }
 
 datasource db {
