@@ -40,7 +40,32 @@ export async function sendMail(input: SendEmailInput) {
     return;
   }
 
+  if (env.EMAIL_PROVIDER === "sendmail") {
+    await sendWithSendmail(input);
+    return;
+  }
+
   await sendWithSmtp(input);
+}
+
+async function sendWithSendmail(input: SendEmailInput) {
+  const transporter = nodemailer.createTransport({
+    sendmail: true,
+    newline: "unix",
+    path: env.SENDMAIL_PATH,
+  });
+  await transporter.sendMail(message(input));
+}
+
+function message(input: SendEmailInput) {
+  return {
+    from: input.from ?? env.SMTP_FROM,
+    to: input.to,
+    subject: input.subject,
+    html: input.html,
+    text: input.html.replace(/<[^>]+>/g, " "),
+    replyTo: input.replyTo,
+  };
 }
 
 async function sendWithResend(input: SendEmailInput) {
@@ -79,14 +104,7 @@ async function sendWithSmtp(input: SendEmailInput) {
     socketTimeout: 20_000,
   });
 
-  await transporter.sendMail({
-    from: input.from ?? env.SMTP_FROM,
-    to: input.to,
-    subject: input.subject,
-    html: input.html,
-    text: input.html.replace(/<[^>]+>/g, " "),
-    replyTo: input.replyTo,
-  });
+  await transporter.sendMail(message(input));
 }
 
 export async function sendEmail(input: SendEmailInput) {
