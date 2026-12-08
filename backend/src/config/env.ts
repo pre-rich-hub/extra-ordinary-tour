@@ -29,7 +29,10 @@ const envSchema = z.object({
   SMTP_USER: z.string().optional().default(""),
   SMTP_PASS: z.string().optional().default(""),
   SMTP_FROM: z.string().optional().default(""),
-  EMAIL_PROVIDER: z.enum(["smtp", "resend"]).default("smtp"),
+  // "sendmail" uses the host's local mail binary (no mailbox password), so a
+  // changed mailbox password cannot silently stop alerts on the cPanel host.
+  EMAIL_PROVIDER: z.enum(["smtp", "resend", "sendmail"]).default("smtp"),
+  SENDMAIL_PATH: z.string().default("/usr/sbin/sendmail"),
   RESEND_API_KEY: z.string().optional().default(""),
   ADMIN_EMAIL: z.string().optional().default(""),
   // Optional From for alerts sent to ADMIN_EMAIL (defaults to SMTP_FROM).
