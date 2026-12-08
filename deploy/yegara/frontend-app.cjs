@@ -1,5 +1,8 @@
 // Startup file for the Next.js standalone server under CloudLinux Node.js
-// Selector (LiteSpeed). Set before anything loads.
+// Selector (LiteSpeed). Deployed as ~/extraordinary/frontend/start.cjs, with the
+// Next standalone build in ./app (the selector manages node_modules in the app
+// root, so the standalone node_modules must live one level down).
+// Set before anything loads.
 //
 // The server reports 48 cores, and NPROC on the account counts threads, so the
 // libuv pool is capped to keep the process small.
@@ -10,4 +13,4 @@ process.env.NODE_ENV = 'production'
 // of the address LiteSpeed proxies to.
 delete process.env.HOSTNAME
 
-require('./server.js')
+require('./app/server.js')
