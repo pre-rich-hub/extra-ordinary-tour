@@ -2,6 +2,53 @@ import type { Post } from '../types'
 
 // Journal articles and travel guides from Extraordinary Ethiopia Tours.
 export const posts: Post[] = [
+  // Written in the admin (database row 12). Kept here so the es, fr and de
+  // pages have a translation to show; the image comes from the database.
+  {
+    slug: "ethiopia-s-first-unesco-global-geopark-discover-the-wonders-of-the-central-ethiopian-rift-valley",
+    title: "Ethiopia's First UNESCO Global Geopark: Discover the Wonders of the Central Ethiopian Rift Valley",
+    category: 'News',
+    date: 'November 8, 2026',
+    datePublished: '2026-11-08',
+    readTime: '3 min read',
+    image: '/placeholder.svg',
+    author: 'Maereg',
+    authorRole: 'Founder and Tour Specialist',
+    excerpt: "A New Chapter in Ethiopia's Natural Heritage and Tourism",
+    featured: true,
+    body: [
+      "Ethiopia is preparing to open an exciting new chapter in its tourism history. The Central Ethiopia Rift Valley Geopark has received a major milestone in the UNESCO Global Geoparks recognition process, marking an important achievement for the country's geological heritage and sustainable tourism development.",
+      "This recognition process puts Ethiopia's remarkable geological landscapes in the international spotlight and creates new opportunities for travellers interested in nature, geology, archaeology, culture and adventure.",
+      {"heading": "What Is the Central Ethiopia Rift Valley Geopark?"},
+      "The Central Ethiopia Rift Valley is part of the Great Rift Valley system, one of the most remarkable geological features on Earth. Its landscapes tell a fascinating story of volcanic activity, tectonic movements, ancient lakes and the formation of the African landscape.",
+      "The proposed geopark brings together geological heritage, archaeological discoveries, natural attractions and cultural landscapes, offering visitors an opportunity to understand how the Earth's history has shaped Ethiopia.",
+      {"heading": "Discover the Natural and Cultural Wonders"},
+      "The Central Ethiopian Rift Valley offers a remarkable combination of landscapes and heritage.",
+      {"heading": "1. Lake Ziway"},
+      "Lake Ziway is one of the major freshwater lakes in the Ethiopian Rift Valley. It is known for its beautiful scenery, birdlife and islands, making it an attractive destination for nature lovers and birdwatchers.",
+      {"heading": "2. Lake Langano"},
+      "Famous for its beautiful surroundings and recreational opportunities, Lake Langano is a popular destination for relaxation, nature experiences and lakeside accommodation.",
+      {"heading": "3. Lake Abijatta and Lake Shala"},
+      "Located within Abijatta-Shalla Lakes National Park, these two lakes offer contrasting landscapes. Lake Abijatta is known for its birdlife, while Lake Shala features impressive volcanic scenery and deep waters.",
+      {"heading": "4. Tiya Archaeological Site"},
+      "Tiya is a UNESCO World Heritage Site famous for its ancient engraved stelae. These remarkable monuments provide an insight into the history and cultural traditions of the region.",
+      {"heading": "5. Melka Kunture Archaeological Site"},
+      "Melka Kunture is an important prehistoric archaeological and palaeontological site. Its discoveries provide valuable evidence of early human occupation and the history of human evolution in Ethiopia.",
+      {"heading": "Why Is This Recognition Important for Ethiopia?"},
+      "UNESCO Global Geoparks are not simply beautiful natural destinations. They are internationally recognised territories where geological conservation, education, scientific research and sustainable tourism work together.",
+      "For Ethiopia, this milestone offers several opportunities:",
+      {"list": ["Increasing international awareness of Ethiopia's geological heritage.", "Developing new nature-based and educational tourism experiences.", "Supporting local communities through responsible tourism.", "Encouraging scientific research and environmental conservation.", "Diversifying Ethiopia's tourism products beyond its famous historical destinations."]},
+      {"heading": "Experience a Different Side of Ethiopia"},
+      "Ethiopia is internationally known for its ancient history, rock-hewn churches, extraordinary cultural diversity and spectacular natural landscapes. However, the Central Ethiopian Rift Valley offers another fascinating way to discover the country.",
+      "From ancient archaeological sites and volcanic landscapes to beautiful lakes, wildlife and traditional communities, the region offers an unforgettable journey through millions of years of natural and human history.",
+      "Whether you are a nature enthusiast, photographer, birdwatcher, geologist or adventure traveller, the Central Ethiopian Rift Valley has something special to offer.",
+      {"heading": "Discover Ethiopia with Extraordinary Ethiopia Tours"},
+      "At Extraordinary Ethiopia Tours, we believe that Ethiopia's natural and cultural heritage deserves to be explored, protected and shared with the world.",
+      "We invite travellers to discover Ethiopia through responsible, locally organised journeys that connect nature, culture, history and authentic experiences.",
+      "Explore the extraordinary landscapes of the Ethiopian Rift Valley and discover why Ethiopia is one of Africa's most fascinating destinations.",
+      "Discover Ethiopia. Experience the Extraordinary."
+    ],
+  },
   {
     slug: 'best-time-to-visit-ethiopia',
     title: 'The best time to visit Ethiopia: a complete seasonal guide',
