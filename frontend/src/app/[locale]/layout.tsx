@@ -114,7 +114,8 @@ export default async function LocaleLayout({
           <FloatingSupport />
           <TouchActive />
         </NextIntlClientProvider>
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {/* Vercel Analytics only exists on Vercel; elsewhere its script 404s. */}
+        {process.env.VERCEL === '1' && <Analytics />}
       </body>
     </html>
   )

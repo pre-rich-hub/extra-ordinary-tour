@@ -530,18 +530,35 @@ export type PageTextSettings = Partial<Record<string, string>>
 
 type Translate = <T>(source: T) => T
 
+/** Letters and digits only, so punctuation, dashes and spacing do not count. */
+function wording(value: string): string {
+  return value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')
+}
+
 /**
  * Text for the public pages: the admin's version of a field when there is one,
  * otherwise the default in the visitor's language. An unknown key is a typo
  * in the page code, so it fails loudly.
+ *
+ * Admin text is written once, in English. When it only differs from the
+ * default in punctuation or spacing (e.g. a dropped full stop), other
+ * languages keep the default's translation while English shows the admin's
+ * wording. Other admin text is translated too
+ * when the catalogue has that exact phrase; otherwise it shows as written.
  */
 export function createPageText(saved: PageTextSettings, copy: Translate) {
   return function text(key: string): string {
     const field = textFields[key]
     if (!field) throw new Error(`Unknown page text field: ${key}`)
     const custom = saved[key]?.trim()
-    if (custom) return custom
-    return field.link ? field.default : copy(field.default)
+    if (field.link) return custom || field.default
+    if (!custom) return copy(field.default)
+    if (wording(custom) === wording(field.default)) {
+      // English (no translation) keeps the admin's exact wording.
+      const translated = copy(field.default)
+      return translated === field.default ? custom : translated
+    }
+    return copy(custom)
   }
 }
 
